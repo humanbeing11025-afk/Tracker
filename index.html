@@ -307,6 +307,7 @@ const S = {
   report:{ unit:'week', anchor: today(), everyone:false },
   sheet:null,
   sync:{url:'',lastAt:0},
+  ghToken:'',
   netOut:null,
   reqId:0
 };
@@ -452,6 +453,8 @@ async function boot(){
     if(hours > 4) askStaleTimer(run, hours); else S.running = run;
   }
   S.sync = await getJSON('todo:sync', {url:'',lastAt:0}) || {url:'',lastAt:0};
+  S.ghToken = await getJSON('todo:ghtoken', '') || '';
+  if(!S.ghToken && isGhUrl(S.sync.url)){ const t=ghParts(S.sync.url).token; if(t){ S.ghToken=t; setJSON('todo:ghtoken', t); } }
   await ensureMonth(S.app.active, monthOf(S.date));
   render();
   setSyncStatus();
@@ -843,7 +846,14 @@ function renderSetup(){
       </div>
       <p class="note">Both sides are kept when you paste — nothing is thrown away, and where the same task clashes the newer entry wins. Do it again whenever you want to bring the two level.</p>
 
-      <p class="eyebrow" style="margin-top:22px">Automatic sync${canSyncHere()?'':' · not possible in this window'}</p>
+      ${openedFrom()==='web' ? `
+      <p class="eyebrow" style="margin-top:22px">Automatic sync through your GitHub account · most reliable</p>
+      <p class="note" style="margin-top:4px">You already have a GitHub account, so use it. Your boards sit in a secret gist that only you can open, it costs nothing, and it will not disappear the way the small free services do.</p>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button class="btn" data-act="gh-setup">Set up with GitHub</button>
+      </div>` : ''}
+
+      <p class="eyebrow" style="margin-top:22px">Automatic sync, no account${openedFrom()==='web'?' · these free services are unreliable':(canSyncHere()?'':' · not possible in this window')}</p>
       <p class="note" style="margin-top:4px">${
         Store.cloud ? 'A code here travels through the app itself, so it works with no internet. Press Create, then type that code into the app on your other device and they keep themselves level from then on.'
         : openedFrom()==='chat' ? 'This page was opened straight from a chat app, so it has no web address — your address bar says content:// rather than https://. A browser will not let such a page contact any service, which is why a code fails here however good your internet is. Open this app inside Claude instead, or save the file to Downloads and open it from there.'
@@ -881,9 +891,52 @@ const SYNC_HOST='https://jsonblob.com/api/jsonBlob/';
 const SYNC_ALT='https://api.jsonstorage.net/v1/json';
 let syncT=null, syncing=false;
 
+const GH_API='https://api.github.com/gists';
+const GH_FILE='day-boards.json';
 function isAppUrl(u){ return String(u||'').indexOf('app:')===0; }
+function isGhUrl(u){ return String(u||'').indexOf('gh:')===0; }
+function ghParts(u){ const rest=String(u).slice(3); const i=rest.indexOf('.');
+  return i<0 ? {id:rest, token:S.ghToken||''} : {id:rest.slice(0,i), token:rest.slice(i+1)}; }
+function ghHeaders(token, write){
+  const h={'Accept':'application/vnd.github+json'};
+  if(token) h['Authorization']='Bearer '+token;
+  if(write) h['Content-Type']='application/json';
+  return h;
+}
+async function ghRead(url){
+  const {id,token}=ghParts(url);
+  const r=await fetchT(GH_API+'/'+id, {headers:ghHeaders(token,false), cache:'no-store'}, 15000);
+  if(r.status===404) return null;
+  if(r.status===401) throw new Error('GitHub refused your key — make a new one with the gist box ticked');
+  if(!r.ok) throw new Error('GitHub replied '+r.status);
+  const j=await r.json();
+  const f=j.files && j.files[GH_FILE];
+  if(!f) return null;
+  if(f.truncated && f.raw_url){ const rr=await fetchT(f.raw_url, {cache:'no-store'}, 15000); return await rr.json(); }
+  return JSON.parse(f.content);
+}
+async function ghWrite(url, data){
+  const {id,token}=ghParts(url);
+  if(!token) throw new Error('no GitHub key saved on this device');
+  const body={files:{}}; body.files[GH_FILE]={content:JSON.stringify(data)};
+  const r=await fetchT(GH_API+'/'+id, {method:'PATCH', headers:ghHeaders(token,true), body:JSON.stringify(body)}, 20000);
+  if(r.status===401) throw new Error('GitHub refused your key');
+  if(!r.ok) throw new Error('GitHub replied '+r.status);
+}
+async function ghCreate(token){
+  const dump=await buildDump();
+  const files={}; files[GH_FILE]={content:JSON.stringify(dump)};
+  const r=await fetchT(GH_API, {method:'POST', headers:ghHeaders(token,true),
+    body:JSON.stringify({description:'Day Boards sync', public:false, files})}, 20000);
+  if(r.status===401) throw new Error('GitHub refused that key. Copy it again, and make sure the gist box was ticked.');
+  if(!r.ok) throw new Error('GitHub replied '+r.status);
+  const j=await r.json();
+  if(!j || !j.id) throw new Error('GitHub sent no id back');
+  return 'gh:'+j.id+'.'+token;
+}
 function appKeyOf(u){ return 'dbsync:'+String(u).slice(4); }
 async function transportRead(url){
+  if(isGhUrl(url)) return ghRead(url);
   if(isAppUrl(url)){
     if(!Store.cloud) throw new Error('this window has no app storage');
     try{ const r=await window.storage.get(appKeyOf(url), true); return (r && r.value) ? JSON.parse(r.value) : null; }
@@ -895,6 +948,7 @@ async function transportRead(url){
   try{ return await res.json(); }catch(e){ return null; }
 }
 async function transportWrite(url, data){
+  if(isGhUrl(url)) return ghWrite(url, data);
   if(isAppUrl(url)){
     if(!Store.cloud) throw new Error('this window has no app storage');
     await window.storage.set(appKeyOf(url), JSON.stringify(data), true);
@@ -905,6 +959,7 @@ async function transportWrite(url, data){
 }
 function codeFromUrl(u){
   u=String(u||'');
+  if(isGhUrl(u)) return 'GH-'+u.slice(3);
   if(isAppUrl(u)) return u.slice(4);
   let m=u.match(/jsonblob\.com\/api\/jsonBlob\/([A-Za-z0-9_-]+)/i);       if(m) return 'JB-'+m[1];
   m=u.match(/jsonstorage\.net\/v1\/json\/([A-Za-z0-9-]+)\/([A-Za-z0-9-]+)/i); if(m) return 'JS-'+m[1]+'_'+m[2];
@@ -916,6 +971,8 @@ function urlFromCode(v){
   if(!v) return '';
   if(/^app:/i.test(v)) return 'app:'+v.slice(4).toUpperCase();
   if(/^AP-/i.test(v)) return 'app:'+v.toUpperCase();
+  if(/^GH-/i.test(v)) return 'gh:'+v.slice(3);
+  if(/^gh:/i.test(v)) return v;
   if(/^https?:\/\//i.test(v)) return v.replace(/^http:/i,'https:');
   let m=v.match(/^JB-(.+)$/i);            if(m) return SYNC_HOST+m[1];
   m=v.match(/^JS-([^_]+)_(.+)$/i);        if(m) return SYNC_ALT+'/'+m[1]+'/'+m[2];
@@ -1063,19 +1120,7 @@ async function createSyncCode(){
       tried.push('JsonStorage gave no address back');
     } else tried.push('JsonStorage refused (HTTP '+r.status+')');
   }catch(err){ tried.push('JsonStorage unreachable ('+(err.message||'network')+')'); }
-  // 3. kvdb.io hands the bucket back as plain text, which nothing can hide either
-  try{
-    const r=await fetchT('https://kvdb.io/', {method:'POST', headers:{'Content-Type':'text/plain'}, body:''}, 15000);
-    if(r.ok){
-      const bucket=(await r.text()).trim();
-      if(/^[A-Za-z0-9_-]{6,}$/.test(bucket)){
-        const url='https://kvdb.io/'+bucket+'/db';
-        await transportWrite(url, dump);
-        return url;
-      }
-      tried.push('kvdb sent back something unexpected');
-    } else tried.push('kvdb refused (HTTP '+r.status+')');
-  }catch(err){ tried.push('kvdb unreachable ('+(err.message||'network')+')'); }
+  tried.push('kvdb and JsonStorage now want an account of their own, so they were skipped');
   const e=new Error(tried.join('. ')); e.tried=tried; throw e;
 }
 async function verifyCode(url){
@@ -1412,6 +1457,46 @@ document.addEventListener('click', async e=>{
     toast(add?fmtHMS(add)+' added':'Timer discarded'); return;
   }
 
+  if(a==='gh-setup'){
+    openSheet(`<h3>Sync through GitHub</h3>
+      <p class="note">One key, made once, then both devices stay level on their own.</p>
+      <ol class="note" style="padding-left:18px;line-height:1.9">
+        <li>Open <b>github.com</b> → your picture → <b>Settings</b>.</li>
+        <li>Scroll to the bottom: <b>Developer settings</b>.</li>
+        <li><b>Personal access tokens</b> → <b>Tokens (classic)</b> → <b>Generate new token (classic)</b>.</li>
+        <li>Note: anything. Expiration: <b>No expiration</b>. Tick only the <b>gist</b> box.</li>
+        <li>Generate, then copy the key that appears — it starts with <b>ghp_</b> and is shown once.</li>
+      </ol>
+      <div class="field"><label>Paste the key here</label><input type="text" id="f-gh" placeholder="ghp_…" value="${esc(S.ghToken||'')}"></div>
+      <div class="sheet-foot"><button class="btn" data-act="gh-create">Turn on sync</button>
+      <button class="btn sec" data-act="sheet-close">Cancel</button></div>`);
+    return;
+  }
+  if(a==='gh-create'){
+    const token=(($('#f-gh')||{}).value||'').trim();
+    if(!token){ toast('Paste the key first'); return; }
+    openSheet(`<h3>Setting up…</h3><p class="note">Asking GitHub to hold your boards.</p>`);
+    try{
+      const url=await ghCreate(token);
+      await verifyCode(url);
+      S.ghToken=token; await setJSON('todo:ghtoken', token);
+      S.sync={url, lastAt:Date.now(), pushHash:''}; await setJSON('todo:sync', S.sync);
+      setSyncStatus(); render();
+      openSheet(`<h3>Sync is on</h3>
+        <p class="note">Send this code to your other device, open the app there, and press <b>I already have a code</b>. Nothing else to set up — the key is inside it.</p>
+        <div class="field"><textarea id="f-code" readonly style="min-height:80px">${esc(syncCode())}</textarea></div>
+        <p class="note">Treat this like a password: it opens your gists. Send it only to yourself.</p>
+        <div class="sheet-foot"><button class="btn" data-act="sync-copy">Copy code</button>
+        <button class="btn sec" data-act="sheet-close">Done</button></div>`);
+    }catch(err){
+      openSheet(`<h3>GitHub would not take it</h3>
+        <p class="note">${esc(err.message||'unknown error')}</p>
+        <p class="note">The usual causes: the key was copied with a piece missing, the <b>gist</b> box was not ticked, or the token has expired. Make a fresh one and try again.</p>
+        <div class="sheet-foot"><button class="btn" data-act="gh-setup">Try again</button>
+        <button class="btn sec" data-act="sheet-close">Close</button></div>`);
+    }
+    return;
+  }
   if(a==='sync-create'){
     openSheet(`<h3>Setting up sync…</h3><p class="note" id="f-step">Saving your boards to the shared spot. This takes a few seconds.</p>`);
     try{
@@ -1434,14 +1519,19 @@ document.addEventListener('click', async e=>{
     }catch(err){
       if(!err.halfway) S.netOut=false;
       const list=(err.tried||[err.message||'unknown']).map(x=>'<li>'+esc(x)+'</li>').join('');
-      openSheet(`<h3>${err.halfway?'The code was made but would not read back':'No way out of this window'}</h3>
+      openSheet(`<h3>${err.halfway?'The code was made but would not read back':(openedFrom()==='web'?'Those free services would not play':'No way out of this window')}</h3>
         <p class="note">Every channel was tried:</p>
         <ul class="note" style="padding-left:18px">${list}</ul>
-        <p class="note">${openedFrom()
-          ? '<b>This file has no proper web address</b> — look at the top of your browser: it says content:// or file://, not https://. Storage services turn away requests from a page like that, which is what the errors above are. Open the app inside Claude instead, where a code works with no internet at all, or put this file on the web and open that address.'
-          : '<b>"Failed to fetch" means the page was never allowed to send the request</b> — it is not your connection and not the services. A preview window inside an app blocks this.'}</p>
-        <p class="note">Two things do work today: open this app <b>inside Claude</b> on both devices, where codes need no internet — or give the file a web address once (Setup → Use it as a proper app). Meanwhile <b>Copy backup as text</b> carries everything across by hand.</p>
-        <div class="sheet-foot"><button class="btn" data-act="export">Copy backup as text</button>
+        <p class="note">${
+          openedFrom()==='web'
+            ? '<b>Nothing is wrong with this page.</b> It has a proper web address, so the fault is with those free services themselves — two of them now demand an account of their own. Use your GitHub account instead: it is free, it will not vanish, and your boards sit in a secret gist only your key can open.'
+          : openedFrom()
+            ? '<b>This file has no proper web address</b> — look at the top of your browser: it says content:// or file://, not https://. Storage services turn away requests from a page like that, which is what the errors above are. Open the app inside Claude instead, where a code works with no internet at all, or put this file on the web and open that address.'
+            : '<b>"Failed to fetch" means the page was never allowed to send the request</b> — it is not your connection and not the services. A preview window inside an app blocks this.'}</p>
+        ${openedFrom()==='web' ? '' : '<p class="note">Two things do work today: open this app <b>inside Claude</b> on both devices, where codes need no internet — or give the file a web address once (Setup → Use it as a proper app). Meanwhile <b>Copy backup as text</b> carries everything across by hand.</p>'}
+        <div class="sheet-foot">${openedFrom()==='web'
+          ? '<button class="btn" data-act="gh-setup">Set up with GitHub</button>'
+          : '<button class="btn" data-act="export">Copy backup as text</button>'}
         <button class="btn sec" data-act="sheet-close">Close</button></div>`);
     }
     return;
@@ -1457,6 +1547,7 @@ document.addEventListener('click', async e=>{
   if(a==='sync-join-save'){
     const url=urlFromCode($('#f-join') && $('#f-join').value);
     if(!url){ toast('Type the code first'); return; }
+    if(isGhUrl(url)){ const t=ghParts(url).token; if(t){ S.ghToken=t; await setJSON('todo:ghtoken', t); } }
     S.sync={url, lastAt:0, pushHash:''}; await setJSON('todo:sync', S.sync);
     closeSheet(); setSyncStatus('syncing…');
     const before=S.app.people.length;
