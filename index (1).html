@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day Boards — daily tasks with a stopwatch</title>
+<meta name="theme-color" content="#101315">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Day Boards">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%2296%22%20fill%3D%22%23101315%22%2F%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22150%22%20fill%3D%22none%22%20stroke%3D%22%23E9ECE5%22%20stroke-width%3D%2228%22%2F%3E%3Cpath%20d%3D%22M256%20150v112l74%2046%22%20fill%3D%22none%22%20stroke%3D%22%23E7924E%22%20stroke-width%3D%2228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%2296%22%20fill%3D%22%23101315%22%2F%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22150%22%20fill%3D%22none%22%20stroke%3D%22%23E9ECE5%22%20stroke-width%3D%2228%22%2F%3E%3Cpath%20d%3D%22M256%20150v112l74%2046%22%20fill%3D%22none%22%20stroke%3D%22%23E7924E%22%20stroke-width%3D%2228%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Day%20Boards%22%2C%22short_name%22%3A%22Day%20Boards%22%2C%22start_url%22%3A%22.%22%2C%22scope%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%23101315%22%2C%22theme_color%22%3A%22%23101315%22%2C%22description%22%3A%22Daily%20task%20boards%20with%20a%20stopwatch%20and%20weekly%2C%20monthly%20and%20yearly%20totals.%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%253D%2522http%253A%252F%252Fwww.w3.org%252F2000%252Fsvg%2522%2520viewBox%253D%25220%25200%2520512%2520512%2522%253E%253Crect%2520width%253D%2522512%2522%2520height%253D%2522512%2522%2520rx%253D%252296%2522%2520fill%253D%2522%2523101315%2522%252F%253E%253Ccircle%2520cx%253D%2522256%2522%2520cy%253D%2522256%2522%2520r%253D%2522150%2522%2520fill%253D%2522none%2522%2520stroke%253D%2522%2523E9ECE5%2522%2520stroke-width%253D%252228%2522%252F%253E%253Cpath%2520d%253D%2522M256%2520150v112l74%252046%2522%2520fill%253D%2522none%2522%2520stroke%253D%2522%2523E7924E%2522%2520stroke-width%253D%252228%2522%2520stroke-linecap%253D%2522round%2522%2520stroke-linejoin%253D%2522round%2522%252F%253E%253C%252Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E8EBE5; --panel:#F8F9F6; --sunk:#EFF1EC;
+  --ink:#13171A; --muted:#68707A; --rule:#D2D7CD; --rule-soft:#E0E4DA;
+  --b1:#1F4E79; --b2:#7A3B2E; --b3:#3D6B36; --b4:#8A6614;
+  --live:#B4551A;
+  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r:10px;
+  --shadow:0 1px 0 rgba(19,23,26,.04), 0 10px 24px -20px rgba(19,23,26,.55);
+}
+html[data-theme="dark"]{
+  --paper:#101315; --panel:#181C1F; --sunk:#14181A;
+  --ink:#E9ECE5; --muted:#8E97A0; --rule:#2A3033; --rule-soft:#232829;
+  --b1:#6EA6DC; --b2:#D68A74; --b3:#8CC07F; --b4:#D6B052;
+  --live:#E7924E;
+  --shadow:0 1px 0 rgba(0,0,0,.3), 0 10px 24px -20px #000;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink); font-family:var(--sans);
+  font-size:15px; line-height:1.45; -webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(var(--rule-soft) 1px,transparent 1px),linear-gradient(90deg,var(--rule-soft) 1px,transparent 1px);
+  background-size:28px 28px; background-position:-1px -1px;
+}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none}
+:focus-visible{outline:2px solid var(--live);outline-offset:2px;border-radius:4px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- top bar ---------- */
+.bar{
+  position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:10px 18px;background:var(--panel);border-bottom:1px solid var(--rule);
+}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:-.02em}
+.brand .mark{
+  width:22px;height:22px;border:2px solid var(--ink);border-radius:50%;position:relative;display:inline-block
+}
+.brand .mark::after{content:"";position:absolute;left:50%;top:3px;width:2px;height:8px;background:var(--ink);transform-origin:bottom;border-radius:2px}
+.people{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.chip{
+  padding:5px 11px;border:1px solid var(--rule);border-radius:999px;background:var(--sunk);
+  font-size:13px;font-weight:500;white-space:nowrap
+}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.chip.add{font-family:var(--mono)}
+.views{display:flex;gap:2px;margin-left:auto;background:var(--sunk);padding:3px;border-radius:999px;border:1px solid var(--rule)}
+.views button{padding:5px 14px;border-radius:999px;font-size:13px;font-weight:500;color:var(--muted)}
+.views button[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
+.bar-right{display:flex;align-items:center;gap:8px}
+.icon-btn{width:32px;height:32px;border:1px solid var(--rule);border-radius:8px;display:grid;place-items:center;background:var(--sunk)}
+.runchip{display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:999px;border:1px solid var(--live);color:var(--live);font-size:12px;font-weight:600}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--live);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+main{max-width:1240px;margin:0 auto;padding:20px 18px 80px}
+
+/* ---------- day bar ---------- */
+.daybar{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:12px 14px;box-shadow:var(--shadow)
+}
+.nav-btn{width:30px;height:30px;border:1px solid var(--rule);border-radius:8px;display:grid;place-items:center;background:var(--sunk);font-size:14px}
+.daybar .date{font-weight:600;letter-spacing:-.01em}
+.daybar .stat{margin-left:auto;display:flex;gap:22px;align-items:baseline}
+.stat .v{font-family:var(--mono);font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
+.ghost{padding:5px 10px;border:1px solid var(--rule);border-radius:8px;font-size:12.5px;background:var(--sunk)}
+.ghost[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+input[type="date"]{background:var(--sunk);border:1px solid var(--rule);border-radius:8px;padding:4px 8px;font-family:var(--mono);font-size:12.5px}
+
+/* ---------- boards ---------- */
+.boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:14px;margin-top:14px}
+.board{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;border-top:3px solid var(--hue)}
+.board-head{display:flex;align-items:center;gap:10px;padding:12px 12px 10px}
+.board-title{
+  flex:1;min-width:0;background:none;border:none;font-size:16px;font-weight:600;letter-spacing:-.01em;
+  padding:2px 4px;border-radius:6px
+}
+.board-title:hover,.board-title:focus{background:var(--sunk);outline:none}
+.dial{width:40px;height:40px;flex:none}
+.dial-bg{fill:none;stroke:var(--rule);stroke-width:3}
+.dial-fg{fill:none;stroke:var(--hue);stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset .5s ease}
+.dial-txt{font-family:var(--mono);font-size:9px;font-weight:600;fill:var(--muted)}
+.tasks{list-style:none;margin:0;padding:0 8px 6px}
+.task{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:8px;padding:7px 4px;border-top:1px solid var(--rule-soft)}
+.task:first-child{border-top:none}
+.check{width:19px;height:19px;border:1.5px solid var(--rule);border-radius:5px;display:grid;place-items:center;flex:none;background:var(--panel)}
+.check[aria-pressed="true"]{background:var(--hue);border-color:var(--hue)}
+.check svg{display:none;width:11px;height:11px}
+.check[aria-pressed="true"] svg{display:block;stroke:var(--panel);stroke-width:2.6;fill:none}
+.task-title{min-width:0;background:none;border:none;padding:2px 4px;border-radius:6px;font-size:14px;width:100%}
+.task-title:hover,.task-title:focus{background:var(--sunk);outline:none}
+.task.done .task-title{text-decoration:line-through;color:var(--muted)}
+.t-time{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted);letter-spacing:-.02em}
+.t-time.has{color:var(--ink)}
+.t-time.live{color:var(--live);font-weight:600}
+.play{width:28px;height:28px;border:1px solid var(--rule);border-radius:7px;display:grid;place-items:center;background:var(--sunk);flex:none}
+.play[data-on="1"]{background:var(--live);border-color:var(--live)}
+.play svg{width:11px;height:11px;fill:var(--ink)}
+.play[data-on="1"] svg{fill:#fff}
+.task.off{opacity:.42}
+.task .rep{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule);border-radius:4px;padding:1px 4px;margin-left:6px;white-space:nowrap}
+.board-foot{display:flex;justify-content:space-between;padding:9px 14px;border-top:1px solid var(--rule);background:var(--sunk);font-size:12px;color:var(--muted)}
+.board-foot .tot{font-family:var(--mono);font-weight:600;color:var(--ink)}
+.linkish{font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:2px}
+
+/* ---------- reports ---------- */
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);box-shadow:var(--shadow);padding:14px;margin-top:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:12px 14px;box-shadow:var(--shadow)}
+.card .v{font-family:var(--mono);font-size:24px;font-weight:600;letter-spacing:-.03em;display:block;margin-top:4px}
+.tape{display:flex;align-items:flex-end;gap:3px;height:78px;margin:10px 0 4px}
+.tape .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;min-width:0}
+.tape .fill{background:var(--b1);border-radius:3px 3px 0 0;min-height:2px}
+.tape .lab{font-family:var(--mono);font-size:9px;color:var(--muted);text-align:center;margin-top:5px;overflow:hidden}
+.rows{margin-top:6px}
+.brow{display:grid;grid-template-columns:1fr 84px 74px;gap:10px;align-items:center;padding:10px 6px 6px;border-top:1px solid var(--rule);font-weight:600}
+.brow:first-child{border-top:none}
+.trow{display:grid;grid-template-columns:1fr 84px 74px;gap:10px;align-items:center;padding:4px 6px 4px 18px;font-size:13.5px;color:var(--muted)}
+.bar-track{grid-column:1/-1;height:4px;background:var(--sunk);border-radius:2px;margin:2px 6px 4px 18px;overflow:hidden}
+.bar-fill{height:100%;background:var(--hue,var(--b1));border-radius:2px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;font-size:13px}
+.loading{padding:30px;text-align:center;color:var(--muted);font-family:var(--mono);font-size:13px}
+.empty{padding:26px 14px;text-align:center;color:var(--muted);font-size:13.5px}
+
+/* ---------- setup ---------- */
+.setup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.srow{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--rule-soft)}
+.srow input[type="text"]{flex:1;min-width:0;background:var(--sunk);border:1px solid var(--rule);border-radius:7px;padding:5px 9px;font-size:14px}
+.x{width:26px;height:26px;border:1px solid var(--rule);border-radius:7px;color:var(--muted);font-size:15px;line-height:1;flex:none}
+.x:hover{color:var(--b2);border-color:var(--b2)}
+.btn{padding:7px 13px;border:1px solid var(--ink);border-radius:8px;background:var(--ink);color:var(--panel);font-size:13.5px;font-weight:500}
+.btn.sec{background:var(--sunk);color:var(--ink);border-color:var(--rule)}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.stepper{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--rule);border-radius:999px;padding:3px 5px;background:var(--sunk)}
+.stepper button{width:26px;height:26px;border-radius:50%;font-size:17px;line-height:1;display:grid;place-items:center;border:1px solid var(--rule);background:var(--panel)}
+.stepper .n{font-family:var(--mono);font-size:11.5px;min-width:64px;text-align:center;color:var(--muted)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h2.sec-h{font-size:15px;margin:0 0 8px;letter-spacing:-.01em}
+
+/* ---------- sheet / toast ---------- */
+.overlay{position:fixed;inset:0;background:rgba(10,12,14,.42);display:grid;place-items:center;padding:16px;z-index:60}
+.sheet{background:var(--panel);border:1px solid var(--rule);border-radius:14px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);width:min(440px,100%);max-height:88vh;overflow:auto;padding:18px}
+.sheet h3{margin:0 0 2px;font-size:17px;letter-spacing:-.02em}
+.field{margin-top:14px}
+.field label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.field input[type="text"],.field select,.field textarea{width:100%;background:var(--sunk);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;font-size:14px}
+.field textarea{font-family:var(--mono);font-size:11.5px;min-height:130px;resize:vertical}
+.days{display:flex;gap:5px;flex-wrap:wrap}
+.dayc{width:34px;height:32px;border:1px solid var(--rule);border-radius:8px;font-size:12px;background:var(--sunk)}
+.dayc[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.sheet-foot{display:flex;gap:8px;align-items:center;margin-top:18px}
+.sheet-foot .btn{flex:1}
+.fatal{background:#7A3B2E;color:#fff;padding:10px 18px;font-size:13px;font-family:var(--mono)}
+.banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;background:var(--panel);border:1px solid var(--live);border-left:4px solid var(--live);border-radius:var(--r);padding:12px 14px;margin-bottom:12px;font-size:13.5px}
+.banner .btns{display:flex;gap:8px}
+.diag{font-family:var(--mono);font-size:12px;line-height:1.7;white-space:pre-wrap;background:var(--sunk);border:1px solid var(--rule);border-radius:8px;padding:12px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:9px 16px;border-radius:999px;font-size:13px;z-index:80;box-shadow:var(--shadow)}
+.savechip{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+
+@media (max-width:640px){
+  .bar{padding:9px 12px;gap:9px}
+  .views{margin-left:0;width:100%;justify-content:space-between}
+  .views button{flex:1}
+  main{padding:14px 12px 70px}
+  .daybar .stat{width:100%;margin-left:0;justify-content:space-between}
+  .brow,.trow{grid-template-columns:1fr 70px 58px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><span class="mark"></span>Day Boards</div>
+  <div class="people" id="people"></div>
+  <nav class="views" id="views">
+    <button data-act="view" data-view="today">Today</button>
+    <button data-act="view" data-view="reports">Reports</button>
+    <button data-act="view" data-view="setup">Setup</button>
+  </nav>
+  <div class="bar-right">
+    <span id="runchip"></span>
+    <span class="savechip" id="syncchip"></span>
+    <span class="savechip" id="savechip"></span>
+    <button class="icon-btn" data-act="theme" title="Switch light / dark" aria-label="Switch light or dark">◐</button>
+  </div>
+</header>
+<div class="fatal" id="fatal" hidden></div>
+<div class="fatal" id="origin" hidden style="background:#8A6614"></div>
+<main id="main"><div class="loading">Loading your boards…</div></main>
+<div class="overlay" id="overlay" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* =========================================================
+   Day Boards — storage layer
+   ========================================================= */
+const Store = (() => {
+  // Layer 1: the app's own store (present when this runs inside the Claude app).
+  const cloud = (typeof window!=='undefined') && window.storage && typeof window.storage.get==='function' ? window.storage : null;
+  // Layer 2: this browser's own store — what keeps a downloaded file's data after you close it.
+  let local = null;
+  try { window.localStorage.setItem('__db_probe','1'); window.localStorage.removeItem('__db_probe'); local = window.localStorage; }
+  catch(e){ local = null; }
+  // Layer 3: memory, so the app still runs when both are blocked.
+  const mem = new Map();
+  const kind = cloud ? (local?'both':'cloud') : (local?'local':'memory');
+  return {
+    kind, cloud:!!cloud, local:!!local,
+    async get(k){
+      if(cloud){ try{ const r = await cloud.get(k); if(r && r.value!=null) return r.value; }catch(e){} }
+      if(local){ try{ const v = local.getItem(k); if(v!=null) return v; }catch(e){} }
+      return mem.has(k) ? mem.get(k) : null;
+    },
+    async set(k,v){
+      let ok=false; mem.set(k,v);
+      if(local){ try{ local.setItem(k,v); ok=true; }catch(e){} }   // synchronous: survives an abrupt close
+      if(cloud){ try{ await cloud.set(k,v); ok=true; }catch(e){} }
+      return ok;
+    },
+    async del(k){
+      mem.delete(k);
+      if(local){ try{ local.removeItem(k); }catch(e){} }
+      if(cloud){ try{ await cloud.delete(k); }catch(e){} }
+    },
+    async list(p){
+      const keys=new Set();
+      if(cloud){ try{ const r=await cloud.list(p); ((r&&r.keys)||[]).forEach(k=>keys.add(k)); }catch(e){} }
+      if(local){ try{ for(let i=0;i<local.length;i++){ const k=local.key(i); if(k && (!p||k.startsWith(p))) keys.add(k); } }catch(e){} }
+      for(const k of mem.keys()) if(!p||k.startsWith(p)) keys.add(k);
+      return [...keys];
+    }
+  };
+})();
+const getJSON = async (k, fb) => { const v = await Store.get(k); if (v==null) return fb; try { return JSON.parse(v); } catch(e){ return fb; } };
+const setJSON = (k, v) => Store.set(k, JSON.stringify(v));
+
+const K_APP='todo:app', K_RUN='todo:running';
+const cfgKey = p => 'todo:cfg:'+p;
+const logKey = (p,m) => 'todo:log:'+p+':'+m;
+
+/* =========================================================
+   helpers
+   ========================================================= */
+const $ = (s,r=document)=>r.querySelector(s);
+const pad = n => String(n).padStart(2,'0');
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = p => p + Math.random().toString(36).slice(2,7);
+const clamp = (n,a,b)=>Math.max(a,Math.min(b,n));
+
+function fmtHMS(sec){ sec=Math.max(0,Math.floor(sec)); return pad(Math.floor(sec/3600))+':'+pad(Math.floor(sec%3600/60))+':'+pad(sec%60); }
+function fmtHM(sec){ sec=Math.max(0,Math.floor(sec)); if(sec<60) return sec?sec+'s':'—';
+  const h=Math.floor(sec/3600), m=Math.round(sec%3600/60); return h ? h+'h '+pad(m)+'m' : m+'m'; }
+function parseTime(v){
+  v=String(v||'').trim().toLowerCase(); if(!v) return 0;
+  if(v.includes(':')){ const p=v.split(':').map(x=>parseFloat(x)||0);
+    if(p.length>=3) return p[0]*3600+p[1]*60+p[2]; if(p.length===2) return p[0]*3600+p[1]*60; }
+  const m=v.match(/^(?:(\d+(?:\.\d+)?)\s*h)?\s*(?:(\d+(?:\.\d+)?)\s*m)?$/);
+  if(m&&(m[1]||m[2])) return (parseFloat(m[1]||0))*3600+(parseFloat(m[2]||0))*60;
+  const n=parseFloat(v); return isNaN(n)?0:n*60;
+}
+const dkey = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pdate = k => { const [y,m,d]=k.split('-').map(Number); return new Date(y,m-1,d); };
+const addDays = (k,n)=>{ const d=pdate(k); d.setDate(d.getDate()+n); return dkey(d); };
+const addMonths = (k,n)=>{ const d=pdate(k); d.setDate(1); d.setMonth(d.getMonth()+n); return dkey(d); };
+const monthOf = k => k.slice(0,7);
+const today = () => dkey(new Date());
+const startOfWeek = k => addDays(k, -((pdate(k).getDay()+6)%7));
+const startOfMonth = k => k.slice(0,7)+'-01';
+const endOfMonth = k => { const [y,m]=k.split('-').map(Number); return dkey(new Date(y,m,0)); };
+const DOW=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const longDate = k => { const d=pdate(k); return DOW[(d.getDay()+6)%7]+', '+d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear(); };
+
+/* =========================================================
+   state
+   ========================================================= */
+const S = {
+  app:{ people:[], active:null, theme:'dark' },
+  cfg:null,
+  logs:{},                 // storage key -> { 'YYYY-MM-DD': { 'bId:tId': {s,d} } }
+  running:null,            // { pid, dk, key, startedAt }
+  view:'today',
+  date: today(),
+  showAll:false,           // show tasks not scheduled today
+  report:{ unit:'week', anchor: today(), everyone:false },
+  sheet:null,
+  sync:{url:'',lastAt:0},
+  ghToken:'',
+  netOut:null,
+  reqId:0
+};
+const HUES=['var(--b1)','var(--b2)','var(--b3)','var(--b4)'];
+const hueOf = i => HUES[i%HUES.length];
+
+/* ---------- save queue ---------- */
+const pending=new Map();
+function queue(key, getter){
+  if(pending.has(key)) clearTimeout(pending.get(key).t);
+  const t=setTimeout(async ()=>{ pending.delete(key); const ok=await setJSON(key, getter()); paintSaveChip(ok?'saved':'save failed'); }, 300);
+  pending.set(key,{t,getter});
+}
+function flush(){ for(const [k,v] of pending){ clearTimeout(v.t); setJSON(k, v.getter()); } pending.clear(); }
+function paintSaveChip(flash){
+  const el=document.getElementById('savechip'); if(!el) return;
+  clearTimeout(el._t);
+  if(flash){ el.textContent=flash; el._t=setTimeout(()=>paintSaveChip(), 1600); return; }
+  el.textContent = Store.kind==='memory' ? 'not saved — back it up' : (Store.cloud ? 'saved in app' : 'saved on this device');
+}
+function canSyncHere(){ return Store.cloud || (openedFrom()==='web' && S.netOut!==false); }
+function openedFrom(){
+  const h=String((window.__forceOrigin||location.href)||'');
+  if(/^content:/i.test(h)) return 'chat';      // opened straight out of WhatsApp, Telegram, Files…
+  if(/^file:/i.test(h)) return 'file';
+  if(/^https?:/i.test(h)) return 'web';
+  return '';
+}
+function installPanel(){
+  const where=openedFrom();
+  if(Store.cloud) return `
+    <p class="note" style="margin-top:0">You are running inside the Claude app, which is the simplest place to keep this. Your boards save into the app itself, and sync codes work here even with no internet.</p>
+    <p class="note">Open this same app on your other device the same way, then link them with a code above. For a home-screen icon instead, put the file on the web once — the steps appear here when you open it from a web address.</p>`;
+  if(where==='web') return `
+    <p class="note" style="margin-top:0">This copy has a proper web address, so it can live on your home screen like any other app.</p>
+    <ol class="note" style="padding-left:18px;line-height:1.9">
+      <li>Chrome menu (⋮) → <b>Add to Home screen</b> or <b>Install app</b>.</li>
+      <li>Do the same on your other device, from the same address.</li>
+      <li>Open it from the icon and link the two with a sync code above.</li>
+    </ol>
+    <p class="note">Just arrived from another copy? Bring your boards over first:</p>
+    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+      <button class="btn" data-act="xfer-paste">Paste a transfer code</button>
+    </div>`;
+  return `
+    <p class="note" style="margin-top:0">Right now this page has no web address — the bar at the top says <b>${esc(where==='chat'?'content://':'file://')}</b>. That is why storage services turn it away and why it cannot be installed. Give it an address once and both problems go away for good:</p>
+    <ol class="note" style="padding-left:18px;line-height:1.9">
+      <li>Make a free account at <b>github.com</b>.</li>
+      <li>New repository → any name → tick <b>Add a README</b> → Create.</li>
+      <li><b>Add file → Upload files</b> → pick this file → rename it <b>index.html</b> → Commit.</li>
+      <li>Settings → <b>Pages</b> → Branch: <b>main</b> → Save. Wait a minute.</li>
+      <li>You get an address like <b>yourname.github.io/yourrepo</b>. Open that on every device.</li>
+      <li>On each, Chrome menu → <b>Add to Home screen</b>. Now it is an app icon, and sync codes work.</li>
+    </ol>
+    <p class="note"><b>Before you move</b>: press Copy backup as text below, send it to yourself, and paste it into Restore on the new address so nothing is lost.</p>`;
+}
+function storageNote(){
+  if(Store.kind==='memory') return 'This browser is blocking storage, so anything you log now disappears when the page closes. Download a backup file before you leave.';
+  if(Store.kind==='local') return 'Saved in this browser, on this device. It stays after you close the file and comes back when you open it again — until you delete it. To carry it to another device, turn on sync above or move a backup file across.';
+  if(Store.kind==='cloud') return 'Saved in the app and kept between visits.';
+  return 'Saved twice over: in the app, and in this browser on this device. It comes back when you open the file again.';
+}
+const stamp = e => { if(e) e.u = Date.now(); return e; };
+const saveApp = () => { S.app.u=Date.now(); queue(K_APP, ()=>S.app); queueSync(); };
+const saveCfg = () => { S.cfg.u=Date.now(); queue(cfgKey(S.app.active), ()=>S.cfg); queueSync(); };
+const saveLog = mk => { queue(mk, ()=>S.logs[mk]||{}); queueSync(); };
+
+/* ---------- logs ---------- */
+async function ensureMonth(pid, month){
+  const k = logKey(pid, month);
+  if(!S.logs[k]) S.logs[k] = await getJSON(k, {});
+  return S.logs[k];
+}
+function entryOf(pid, dk, key, create){
+  const mk = logKey(pid, monthOf(dk));
+  const log = S.logs[mk]; if(!log) return null;
+  if(!log[dk]){ if(!create) return null; log[dk]={}; }
+  if(!log[dk][key]){ if(!create) return null; log[dk][key]={s:0,d:0}; }
+  return log[dk][key];
+}
+function secondsOf(pid, dk, key){
+  const e = entryOf(pid, dk, key, false);
+  let s = e ? (e.s||0) : 0;
+  const r = S.running;
+  if(r && r.pid===pid && r.dk===dk && r.key===key) s += Math.floor((Date.now()-r.startedAt)/1000);
+  return s;
+}
+const isDone = (pid,dk,key) => { const e=entryOf(pid,dk,key,false); return !!(e && e.d); };
+
+/* ---------- repeat rules ---------- */
+function isDue(task, dk){
+  const r = task.repeat || {type:'daily'};
+  const dow = pdate(dk).getDay();           // 0 = Sunday
+  switch(r.type){
+    case 'daily': return true;
+    case 'weekdays': return dow>=1 && dow<=5;
+    case 'custom': return (r.days||[]).includes(dow);
+    case 'everyn': { const diff = Math.round((pdate(dk)-pdate(r.from||today()))/86400000);
+                     return diff>=0 && diff % Math.max(1,r.n||2)===0; }
+    case 'once': return dk === (r.from||today());
+    default: return true;
+  }
+}
+function repeatLabel(task){
+  const r = task.repeat || {type:'daily'};
+  if(r.type==='daily') return 'Daily';
+  if(r.type==='weekdays') return 'Mon–Fri';
+  if(r.type==='custom'){ const d=(r.days||[]).slice().sort(); if(!d.length) return 'No days';
+    return d.map(x=>DOW[(x+6)%7][0]).join(''); }
+  if(r.type==='everyn') return 'Every '+Math.max(1,r.n||2)+'d';
+  if(r.type==='once') return 'Once';
+  return 'Daily';
+}
+
+/* =========================================================
+   boot
+   ========================================================= */
+function seedBoards(){
+  return ['One','Two','Three','Four'].map((title,i)=>({
+    id:'b'+(i+1), title,
+    tasks:[1,2,3,4,5].map(n=>({ id:'t'+n, title:'Task'+n, repeat:{type:'daily',days:[1,2,3,4,5],n:2,from:today()} }))
+  }));
+}
+async function boot(){
+  S.app = await getJSON(K_APP, null) || null;
+  if(!S.app || !S.app.people || !S.app.people.length){
+    const pid = uid('p');
+    S.app = { people:[{id:pid,name:'Person 1'}], active:pid, theme:'dark' };
+    S.cfg = { boards: seedBoards() };
+    await setJSON(cfgKey(pid), S.cfg);
+    await setJSON(K_APP, S.app);
+  } else {
+    if(!S.app.people.some(p=>p.id===S.app.active)) S.app.active = S.app.people[0].id;
+    S.cfg = await getJSON(cfgKey(S.app.active), { boards: seedBoards() });
+  }
+  document.documentElement.dataset.theme = S.app.theme || 'dark';
+  paintSaveChip();
+
+  const run = await getJSON(K_RUN, null);
+  if(run && run.pid && run.startedAt){
+    await ensureMonth(run.pid, monthOf(run.dk));
+    const hours = (Date.now()-run.startedAt)/3600000;
+    if(hours > 4) askStaleTimer(run, hours); else S.running = run;
+  }
+  S.sync = await getJSON('todo:sync', {url:'',lastAt:0}) || {url:'',lastAt:0};
+  S.ghToken = await getJSON('todo:ghtoken', '') || '';
+  if(!S.ghToken && isGhUrl(S.sync.url)){ const t=ghParts(S.sync.url).token; if(t){ S.ghToken=t; setJSON('todo:ghtoken', t); } }
+  await ensureMonth(S.app.active, monthOf(S.date));
+  render();
+  setSyncStatus();
+  if(S.running) startTick();
+  probeNet().then(()=>{ if(!S.sheet && (S.view==='today'||S.view==='setup')) render(); });
+  if(openedFrom()==='chat'){
+    const el=document.getElementById('origin');
+    if(el){ el.hidden=false;
+      el.textContent='Opened straight from a chat app. Android keeps that copy somewhere temporary, so your boards can vanish and each device starts empty. Save the file to your Downloads folder and open it from there instead — or open the app inside Claude.'; }
+  }
+  if(S.sync.url) syncNow(true);
+  setInterval(()=>{ if(S.sync.url) syncNow(true); }, 60000);
+  document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && S.sync.url) syncNow(true); });
+  window.addEventListener('focus', ()=>{ if(S.sync.url) syncNow(true); });
+}
+
+/* =========================================================
+   timer
+   ========================================================= */
+let tick=null;
+function startTick(){ if(tick) return; tick=setInterval(paintLive, 500); }
+function stopTick(){ if(tick){ clearInterval(tick); tick=null; } }
+
+async function startTimer(key){
+  if(S.running) await stopTimer(true);
+  S.running = { pid:S.app.active, dk:S.date, key, startedAt:Date.now() };
+  await ensureMonth(S.running.pid, monthOf(S.running.dk));
+  entryOf(S.running.pid, S.running.dk, key, true);
+  setJSON(K_RUN, S.running);
+  startTick(); render();
+}
+async function stopTimer(silent){
+  const r=S.running; if(!r) return;
+  const add = Math.floor((Date.now()-r.startedAt)/1000);
+  await ensureMonth(r.pid, monthOf(r.dk));
+  const e = entryOf(r.pid, r.dk, r.key, true); e.s = (e.s||0)+add; stamp(e);
+  saveLog(logKey(r.pid, monthOf(r.dk)));
+  S.running=null; Store.del(K_RUN); stopTick();
+  if(!silent){ toast('Stopped · '+fmtHMS(add)+' added'); render(); }
+}
+function askStaleTimer(run, hours){
+  openSheet(`
+    <h3>A timer was left running</h3>
+    <p class="note">It has been going for ${hours.toFixed(1)} hours. How much of that should be added?</p>
+    <div class="sheet-foot">
+      <button class="btn" data-act="stale" data-mode="all">Add all</button>
+      <button class="btn sec" data-act="stale" data-mode="1h">Add 1 hour</button>
+      <button class="btn sec" data-act="stale" data-mode="none">Discard</button>
+    </div>`, {run});
+}
+
+/* =========================================================
+   render — shell
+   ========================================================= */
+function render(){
+  // people chips
+  $('#people').innerHTML = S.app.people.map(p=>
+    `<button class="chip" data-act="person" data-id="${p.id}" aria-pressed="${p.id===S.app.active}">${esc(p.name)}</button>`
+  ).join('') + `<button class="chip add" data-act="add-person-copy" title="Add a person with the same boards">+</button>`;
+  // view tabs
+  [...document.querySelectorAll('#views button')].forEach(b=>b.setAttribute('aria-pressed', b.dataset.view===S.view));
+  paintRunChip();
+  if(S.view==='today') renderToday();
+  else if(S.view==='reports') renderReports();
+  else renderSetup();
+}
+function paintRunChip(){
+  const el=$('#runchip'); const r=S.running;
+  if(!r){ el.innerHTML=''; return; }
+  const person = S.app.people.find(p=>p.id===r.pid);
+  const name = taskName(r.pid, r.key);
+  el.innerHTML = `<span class="runchip"><span class="dot"></span>
+    <span class="mono" id="runtime">${fmtHMS(secondsOf(r.pid,r.dk,r.key))}</span>
+    <span>${esc(name)}${person&&person.id!==S.app.active?' · '+esc(person.name):''}</span>
+    <button data-act="stop-run" title="Stop timer" style="color:inherit;font-weight:700">■</button></span>`;
+}
+function taskName(pid, key){
+  const [bId,tId]=key.split(':');
+  const cfg = pid===S.app.active ? S.cfg : null;
+  if(cfg){ const b=cfg.boards.find(x=>x.id===bId); const t=b&&b.tasks.find(x=>x.id===tId);
+    if(b&&t) return b.title+' · '+t.title; }
+  return key;
+}
+
+/* ---------- today ---------- */
+function renderToday(){
+  const pid=S.app.active, dk=S.date;
+  let dayTotal=0, done=0, due=0;
+  const boards = S.cfg.boards.map((b,i)=>{
+    let bt=0, bd=0, bdue=0;
+    const rows = b.tasks.map(t=>{
+      const key=b.id+':'+t.id;
+      const s=secondsOf(pid,dk,key), d=isDone(pid,dk,key), due1=isDue(t,dk);
+      const live = S.running && S.running.pid===pid && S.running.dk===dk && S.running.key===key;
+      bt+=s; if(due1){ bdue++; if(d) bd++; }
+      if(!due1 && !s && !d && !S.showAll) return '';
+      return `<li class="task ${d?'done':''} ${due1?'':'off'}" data-key="${key}">
+        <button class="check" data-act="toggle" data-key="${key}" aria-pressed="${d}" aria-label="Mark ${esc(t.title)} done">
+          <svg viewBox="0 0 12 12"><path d="M1.5 6.2 4.4 9 10.5 2.8"/></svg></button>
+        <span style="display:flex;align-items:center;min-width:0">
+          <input class="task-title" data-inp="task-title" data-b="${b.id}" data-t="${t.id}" value="${esc(t.title)}">
+          ${due1?'':'<span class="rep">off today</span>'}
+        </span>
+        <span class="t-time ${live?'live':(s?'has':'')}" data-time="${key}">${fmtHMS(s)}</span>
+        <button class="play" data-act="timer" data-key="${key}" data-on="${live?1:0}" aria-label="${live?'Stop':'Start'} timer for ${esc(t.title)}">
+          ${live?'<svg viewBox="0 0 10 10"><rect x="1.5" y="1.5" width="7" height="7" rx="1"/></svg>'
+                :'<svg viewBox="0 0 10 10"><path d="M2 1.2 8.6 5 2 8.8Z"/></svg>'}</button>
+      </li>`;
+    }).join('');
+    dayTotal+=bt; done+=bd; due+=bdue;
+    return {b,i,bt,bd,bdue,rows};
+  });
+  const maxB = Math.max(1,...boards.map(x=>x.bt));
+  const C=2*Math.PI*15.5;
+
+  $('#main').innerHTML = `
+  ${(!S.sync.url && !S.app.hideBanner) ? `<div class="banner">
+    <span>${canSyncHere()
+      ? '<b>This device is on its own.</b> Get one code here, type it on your phone or laptop, and they all keep the same boards and times from then on.'
+      : '<b>This device is on its own.</b> Copy a transfer code, send it to yourself on WhatsApp, and paste it on the other device. No internet needed at either end.'}</span>
+    <span class="btns">${canSyncHere()
+      ? '<button class="btn" data-act="sync-create">Turn on sync</button>'
+      : '<button class="btn" data-act="xfer-copy">Copy transfer code</button>'}
+    <button class="btn sec" data-act="banner-hide">Not now</button></span>
+  </div>` : ''}
+  <div class="daybar">
+    <button class="nav-btn" data-act="date" data-n="-1" aria-label="Previous day">‹</button>
+    <span class="date">${longDate(S.date)}${S.date===today()?'':''}</span>
+    <button class="nav-btn" data-act="date" data-n="1" aria-label="Next day">›</button>
+    <input type="date" data-inp="date" value="${S.date}">
+    ${S.date===today()?'':'<button class="ghost" data-act="date-today">Back to today</button>'}
+    <button class="ghost" data-act="showall" aria-pressed="${S.showAll}">Show off-cycle tasks</button>
+    <span class="stat">
+      <span><span class="eyebrow">Day total</span><br><span class="v" id="dayTotal">${fmtHMS(dayTotal)}</span></span>
+      <span><span class="eyebrow">Done</span><br><span class="v">${done}<span style="color:var(--muted)">/${due}</span></span></span>
+    </span>
+  </div>
+  <div class="boards">
+    ${boards.map(({b,i,bt,bd,bdue,rows})=>`
+      <section class="board" style="--hue:${hueOf(i)}">
+        <div class="board-head">
+          <input class="board-title" data-inp="board-title" data-b="${b.id}" value="${esc(b.title)}">
+          <svg class="dial" viewBox="0 0 36 36">
+            <circle class="dial-bg" cx="18" cy="18" r="15.5"/>
+            <circle class="dial-fg" data-dial="${b.id}" cx="18" cy="18" r="15.5" transform="rotate(-90 18 18)"
+              stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-bt/maxB)).toFixed(1)}"/>
+            <text class="dial-txt" x="18" y="21" text-anchor="middle">${bd}/${bdue}</text>
+          </svg>
+        </div>
+        <ul class="tasks">${rows || '<li class="empty">Nothing scheduled on this day.</li>'}</ul>
+        <div class="board-foot"><button class="linkish" data-act="task-add" data-b="${b.id}">+ task</button><span class="tot" title="Board total" data-btot="${b.id}">${fmtHMS(bt)}</span></div>
+      </section>`).join('')}
+  </div>
+  <p class="note">Tap a title to rename it. Tap a time to set it by hand or change how often the task repeats.</p>`;
+
+  document.querySelectorAll('[data-time]').forEach(el=>{
+    el.style.cursor='pointer'; el.setAttribute('title','Edit time and repeat');
+    el.addEventListener('click',()=>openTaskSheet(el.dataset.time));
+  });
+}
+function paintLive(){
+  const r=S.running; if(!r) return;
+  const rt=$('#runtime'); if(rt) rt.textContent=fmtHMS(secondsOf(r.pid,r.dk,r.key));
+  if(S.view!=='today' || r.pid!==S.app.active || r.dk!==S.date) return;
+  const cell=document.querySelector('[data-time="'+r.key+'"]');
+  if(cell) cell.textContent=fmtHMS(secondsOf(r.pid,r.dk,r.key));
+  const bId=r.key.split(':')[0];
+  const b=S.cfg.boards.find(x=>x.id===bId);
+  if(b){
+    const bt=b.tasks.reduce((a,t)=>a+secondsOf(r.pid,r.dk,b.id+':'+t.id),0);
+    const el=document.querySelector('[data-btot="'+bId+'"]'); if(el) el.textContent=fmtHMS(bt);
+  }
+  const dt=$('#dayTotal');
+  if(dt) dt.textContent=fmtHMS(S.cfg.boards.reduce((a,b2)=>a+b2.tasks.reduce((x,t)=>x+secondsOf(r.pid,r.dk,b2.id+':'+t.id),0),0));
+}
+
+/* ---------- reports ---------- */
+function periodRange(unit, anchor){
+  if(unit==='week'){ const f=startOfWeek(anchor), t=addDays(f,6);
+    const a=pdate(f), b=pdate(t);
+    return [f,t, a.getDate()+' '+MON[a.getMonth()]+' – '+b.getDate()+' '+MON[b.getMonth()]+' '+b.getFullYear()]; }
+  if(unit==='month'){ const f=startOfMonth(anchor); return [f, endOfMonth(anchor), MON[pdate(f).getMonth()]+' '+pdate(f).getFullYear()]; }
+  const y=anchor.slice(0,4); return [y+'-01-01', y+'-12-31', y];
+}
+async function aggregate(pid, from, to){
+  const months=new Set(); let m=monthOf(from);
+  while(m<=monthOf(to)){ months.add(m); m=monthOf(addMonths(m+'-01',1)); }
+  for(const mm of months) await ensureMonth(pid, mm);
+  const byTask={}, byDate={}; let total=0, dones=0, activeDays=0;
+  for(let d=from; d<=to; d=addDays(d,1)){
+    const log=S.logs[logKey(pid,monthOf(d))]||{}; const rec=log[d];
+    let dayTotal=0, anyDone=false;
+    if(rec) for(const k in rec){
+      const v=rec[k]||{}; const s=v.s||0;
+      if(!byTask[k]) byTask[k]={s:0,done:0};
+      byTask[k].s+=s; total+=s; dayTotal+=s;
+      if(v.d){ byTask[k].done++; dones++; anyDone=true; }
+    }
+    const r=S.running;
+    if(r && r.pid===pid && r.dk===d){
+      const live=Math.floor((Date.now()-r.startedAt)/1000);
+      if(!byTask[r.key]) byTask[r.key]={s:0,done:0};
+      byTask[r.key].s+=live; total+=live; dayTotal+=live;
+    }
+    byDate[d]=dayTotal;
+    if(dayTotal>0||anyDone) activeDays++;
+  }
+  return {byTask, byDate, total, dones, activeDays};
+}
+async function renderReports(){
+  const my=++S.reqId;
+  const pid=S.app.active, {unit,anchor}=S.report;
+  const [from,to,label]=periodRange(unit,anchor);
+  const head = `
+  <div class="daybar">
+    <div class="views" style="margin-left:0">
+      ${['week','month','year'].map(u=>`<button data-act="unit" data-unit="${u}" aria-pressed="${u===unit}">${u[0].toUpperCase()+u.slice(1)}</button>`).join('')}
+    </div>
+    <button class="nav-btn" data-act="period" data-n="-1" aria-label="Previous period">‹</button>
+    <span class="date">${label}</span>
+    <button class="nav-btn" data-act="period" data-n="1" aria-label="Next period">›</button>
+    <button class="ghost" data-act="period-now">Current ${unit}</button>
+    <span class="stat"><button class="ghost" data-act="everyone" aria-pressed="${S.report.everyone}">Compare everyone</button></span>
+  </div>`;
+  $('#main').innerHTML = head + '<div class="loading">Adding up the time…</div>';
+
+  const agg = await aggregate(pid, from, to);
+  if(my!==S.reqId) return;
+
+  // per-board rollup
+  const known=new Set();
+  const boards = S.cfg.boards.map((b,i)=>{
+    let bs=0, bd=0;
+    const tasks = b.tasks.map(t=>{
+      const key=b.id+':'+t.id; known.add(key);
+      const v=agg.byTask[key]||{s:0,done:0};
+      let dueDays=0; for(let d=from; d<=to; d=addDays(d,1)) if(isDue(t,d)) dueDays++;
+      bs+=v.s; bd+=v.done;
+      return {t, s:v.s, done:v.done, dueDays};
+    });
+    return {b,i,bs,bd,tasks};
+  });
+  let other=0; for(const k in agg.byTask) if(!known.has(k)) other+=agg.byTask[k].s;
+  const maxTask=Math.max(1,...boards.flatMap(x=>x.tasks.map(t=>t.s)));
+
+  // tape
+  let cols=[];
+  if(unit==='year'){
+    const byMonth={}; for(const d in agg.byDate){ const mm=monthOf(d); byMonth[mm]=(byMonth[mm]||0)+agg.byDate[d]; }
+    for(let i=0;i<12;i++){ const mm=from.slice(0,4)+'-'+pad(i+1); cols.push({v:byMonth[mm]||0, lab:MON[i][0]}); }
+  } else {
+    for(let d=from; d<=to; d=addDays(d,1)){
+      const dd=pdate(d);
+      cols.push({v:agg.byDate[d]||0, lab: unit==='week' ? DOW[(dd.getDay()+6)%7][0] : (dd.getDate()%2||unit==='week'? dd.getDate() : '')});
+    }
+  }
+  const maxCol=Math.max(1,...cols.map(c=>c.v));
+  const days=Math.max(1, Math.round((pdate(to)-pdate(from))/86400000)+1);
+
+  $('#main').innerHTML = head + `
+  <div class="cards">
+    <div class="card"><span class="eyebrow">Total time</span><span class="v">${fmtHM(agg.total)}</span></div>
+    <div class="card"><span class="eyebrow">Tasks ticked</span><span class="v">${agg.dones}</span></div>
+    <div class="card"><span class="eyebrow">Days with activity</span><span class="v">${agg.activeDays}<span style="color:var(--muted);font-size:15px">/${days}</span></span></div>
+    <div class="card"><span class="eyebrow">Average per active day</span><span class="v">${fmtHM(agg.activeDays?agg.total/agg.activeDays:0)}</span></div>
+  </div>
+  <div class="panel">
+    <h2 class="sec-h">Time across the ${unit}</h2>
+    <div class="tape">${cols.map(c=>`<div class="col" title="${fmtHM(c.v)}"><div class="fill" style="height:${(c.v/maxCol*100).toFixed(1)}%"></div></div>`).join('')}</div>
+    <div class="tape" style="height:auto;align-items:flex-start">${cols.map(c=>`<div class="col"><div class="lab">${c.lab}</div></div>`).join('')}</div>
+  </div>
+  <div class="panel">
+    <h2 class="sec-h">By board and task</h2>
+    <div class="rows">
+      ${boards.map(({b,i,bs,bd,tasks})=>`
+        <div class="brow" style="--hue:${hueOf(i)}">
+          <span>${esc(b.title)}</span>
+          <span class="num">${fmtHM(bs)}</span>
+          <span class="num" style="color:var(--muted)">${bd} ticks</span>
+        </div>
+        ${tasks.map(t=>`
+          <div class="trow">
+            <span>${esc(t.t.title)}</span>
+            <span class="num" style="color:var(--ink)">${fmtHM(t.s)}</span>
+            <span class="num">${t.done}/${t.dueDays}</span>
+          </div>
+          <div class="bar-track" style="--hue:${hueOf(i)}"><div class="bar-fill" style="width:${(t.s/maxTask*100).toFixed(1)}%"></div></div>`).join('')}
+      `).join('')}
+      ${other?`<div class="brow"><span style="color:var(--muted)">Deleted tasks</span><span class="num">${fmtHM(other)}</span><span></span></div>`:''}
+    </div>
+    <p class="note">The right-hand column counts ticked days out of the days that task was scheduled.</p>
+    <div style="margin-top:12px"><button class="btn sec" data-act="csv">Copy this report as CSV</button></div>
+  </div>
+  <div id="everyone"></div>`;
+
+  window.__csv = () => {
+    const rows=[['Board','Task','Seconds','Time','Ticked','Scheduled days']];
+    boards.forEach(({b,tasks})=>tasks.forEach(t=>rows.push([b.title,t.t.title,t.s,fmtHMS(t.s),t.done,t.dueDays])));
+    rows.push([]); rows.push(['Period',label,'Total seconds',agg.total,'Total time',fmtHMS(agg.total)]);
+    return rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+  };
+  if(S.report.everyone) renderEveryone(from,to,label,my);
+}
+async function renderEveryone(from,to,label,my){
+  const box=$('#everyone'); if(!box) return;
+  box.innerHTML = '<div class="panel"><div class="loading">Adding up everyone…</div></div>';
+  const out=[];
+  for(const p of S.app.people){ const a=await aggregate(p.id, from, to); out.push({p, total:a.total, dones:a.dones}); }
+  if(my!==S.reqId) return;
+  out.sort((a,b)=>b.total-a.total);
+  const max=Math.max(1,...out.map(o=>o.total));
+  box.innerHTML = `<div class="panel"><h2 class="sec-h">Everyone · ${esc(label)}</h2><div class="rows">
+    ${out.map((o,i)=>`<div class="brow" style="--hue:${hueOf(i)}">
+        <span>${esc(o.p.name)}</span><span class="num">${fmtHM(o.total)}</span><span class="num" style="color:var(--muted)">${o.dones} ticks</span>
+      </div>
+      <div class="bar-track" style="--hue:${hueOf(i)}"><div class="bar-fill" style="width:${(o.total/max*100).toFixed(1)}%"></div></div>`).join('')}
+  </div></div>`;
+}
+
+/* ---------- setup ---------- */
+function renderSetup(){
+  const me=S.app.people.find(p=>p.id===S.app.active)||{name:''};
+  $('#main').innerHTML=`
+  <div class="setup-grid">
+    <div class="panel" style="margin-top:0">
+      <h2 class="sec-h">People</h2>
+      <p class="note" style="margin-top:0">Each person gets their own page of boards, times and reports.</p>
+      ${S.app.people.map(p=>`<div class="srow">
+        <input type="text" data-inp="person-name" data-id="${p.id}" value="${esc(p.name)}">
+        ${p.id===S.app.active?'<span class="eyebrow">open</span>':`<button class="ghost" data-act="person" data-id="${p.id}">Open</button>`}
+        <button class="x" data-act="person-del" data-id="${p.id}" title="Delete ${esc(p.name)}">×</button>
+      </div>`).join('')}
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+        <button class="btn" data-act="add-person-copy">Add person with these boards</button>
+        <button class="btn sec" data-act="add-person-blank">Add blank person</button>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:0">
+      <div class="panel-head">
+        <h2 class="sec-h" style="margin:0">Boards and tasks · ${esc(me.name)}</h2>
+        <span class="stepper">
+          <button data-act="board-dec" aria-label="Remove the last board">−</button>
+          <span class="n">${S.cfg.boards.length} board${S.cfg.boards.length===1?'':'s'}</span>
+          <button data-act="board-add" aria-label="Add a board">+</button>
+        </span>
+      </div>
+      ${S.cfg.boards.map((b,i)=>`
+        <div style="margin-top:14px;padding-left:10px;border-left:3px solid ${hueOf(i)}">
+          <div class="srow" style="border-top:none">
+            <input type="text" data-inp="board-title" data-b="${b.id}" value="${esc(b.title)}" style="font-weight:600">
+            <button class="x" data-act="board-del" data-b="${b.id}" title="Delete this board">×</button>
+          </div>
+          ${b.tasks.map(t=>`<div class="srow">
+            <input type="text" data-inp="task-title" data-b="${b.id}" data-t="${t.id}" value="${esc(t.title)}">
+            <button class="ghost" data-act="edit-task" data-key="${b.id}:${t.id}">${repeatLabel(t)}</button>
+            <button class="x" data-act="task-del" data-b="${b.id}" data-t="${t.id}" title="Delete this task">×</button>
+          </div>`).join('')}
+          <div class="srow" style="justify-content:space-between">
+            <span class="eyebrow">Tasks on this board</span>
+            <span class="stepper">
+              <button data-act="task-dec" data-b="${b.id}" aria-label="Remove the last task">−</button>
+              <span class="n">${b.tasks.length} task${b.tasks.length===1?'':'s'}</span>
+              <button data-act="task-add" data-b="${b.id}" aria-label="Add a task">+</button>
+            </span>
+          </div>
+        </div>`).join('')}
+    </div>
+  </div>
+  <div class="panel">
+    <h2 class="sec-h">Same boards on every device</h2>
+    ${S.sync.url ? `
+      <p class="note" style="margin-top:0">On. Open this app on your other phone or laptop, choose <b>I already have a code</b>, and type this in:</p>
+      <div class="field"><input type="text" id="f-code" readonly value="${esc(syncCode())}" style="font-family:var(--mono);font-size:13px"></div>
+      <p class="note">${S.sync.lastAt?'Last synced '+new Date(S.sync.lastAt).toLocaleString():'Not synced yet'}. It syncs on its own every few minutes and whenever you reopen the app.</p>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <button class="btn" data-act="sync-now">Sync now</button>
+        <button class="btn sec" data-act="sync-copy">Copy code</button>
+        <button class="btn sec" data-act="sync-off">Stop syncing on this device</button>
+      </div>`
+    : `
+      <p class="eyebrow" style="margin-top:14px">Transfer code · works with no internet, from anywhere</p>
+      <ol class="note" style="margin-top:4px;padding-left:18px;line-height:1.9">
+        <li>Press <b>Copy transfer code</b> and send it to yourself on WhatsApp.</li>
+        <li>On the other device, open this app and press <b>Paste a transfer code</b>.</li>
+      </ol>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button class="btn" data-act="xfer-copy">Copy transfer code</button>
+        <button class="btn sec" data-act="xfer-paste">Paste a transfer code</button>
+      </div>
+      <p class="note">Both sides are kept when you paste — nothing is thrown away, and where the same task clashes the newer entry wins. Do it again whenever you want to bring the two level.</p>
+
+      ${openedFrom()==='web' ? `
+      <p class="eyebrow" style="margin-top:22px">Automatic sync through your GitHub account · most reliable</p>
+      <p class="note" style="margin-top:4px">You already have a GitHub account, so use it. Your boards sit in a secret gist that only you can open, it costs nothing, and it will not disappear the way the small free services do.</p>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button class="btn" data-act="gh-setup">Set up with GitHub</button>
+      </div>` : ''}
+
+      <p class="eyebrow" style="margin-top:22px">Automatic sync, no account${openedFrom()==='web'?' · these free services are unreliable':(canSyncHere()?'':' · not possible in this window')}</p>
+      <p class="note" style="margin-top:4px">${
+        Store.cloud ? 'A code here travels through the app itself, so it works with no internet. Press Create, then type that code into the app on your other device and they keep themselves level from then on.'
+        : openedFrom()==='chat' ? 'This page was opened straight from a chat app, so it has no web address — your address bar says content:// rather than https://. A browser will not let such a page contact any service, which is why a code fails here however good your internet is. Open this app inside Claude instead, or save the file to Downloads and open it from there.'
+        : openedFrom()==='file' ? 'This page was opened as a file on your device, so services may turn its requests away. If a code fails here, use the transfer code above, or open the app inside Claude.'
+        : S.netOut===false ? 'This window is not allowed to reach the internet, so a code cannot be set up here.'
+        : 'One code links your devices and they then keep the same boards and times on their own, without you doing anything.'}</p>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button class="btn${canSyncHere()?'':' sec'}" data-act="sync-create">Create a sync code</button>
+        <button class="btn sec" data-act="sync-join">I already have a code</button>
+      </div>
+      <p class="note">Open the app the same way on both devices — both inside Claude, or both from the same web address. A code made in one place cannot be read from the other.</p>`}
+  </div>
+  <div class="panel">
+    <h2 class="sec-h">Use it as a proper app</h2>
+    ${installPanel()}
+  </div>
+  <div class="panel">
+    <h2 class="sec-h">Your data</h2>
+    <p class="note" style="margin-top:0">${storageNote()}</p>
+    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+      <button class="btn sec" data-act="download">Download a backup file</button>
+      <button class="btn sec" data-act="export">Copy backup as text</button>
+      <button class="btn sec" data-act="import">Restore from a backup or code</button>
+      <button class="btn sec" data-act="diagnose">Check this device</button>
+      <button class="btn sec" data-act="wipe-day">Clear today's times for ${esc(me.name)}</button>
+    </div>
+  </div>`;
+}
+
+
+/* =========================================================
+   sync across devices — one shared JSON document
+   ========================================================= */
+const SYNC_HOST='https://jsonblob.com/api/jsonBlob/';
+const SYNC_ALT='https://api.jsonstorage.net/v1/json';
+let syncT=null, syncing=false;
+
+const GH_API='https://api.github.com/gists';
+const GH_FILE='day-boards.json';
+function isAppUrl(u){ return String(u||'').indexOf('app:')===0; }
+function isGhUrl(u){ return String(u||'').indexOf('gh:')===0; }
+function ghParts(u){ const rest=String(u).slice(3); const i=rest.indexOf('.');
+  return i<0 ? {id:rest, token:S.ghToken||''} : {id:rest.slice(0,i), token:rest.slice(i+1)}; }
+function ghHeaders(token, write){
+  const h={'Accept':'application/vnd.github+json'};
+  if(token) h['Authorization']='Bearer '+token;
+  if(write) h['Content-Type']='application/json';
+  return h;
+}
+async function ghRead(url){
+  const {id,token}=ghParts(url);
+  const r=await fetchT(GH_API+'/'+id, {headers:ghHeaders(token,false), cache:'no-store'}, 15000);
+  if(r.status===404) return null;
+  if(r.status===401) throw new Error('GitHub refused your key — make a new one with the gist box ticked');
+  if(!r.ok) throw new Error('GitHub replied '+r.status);
+  const j=await r.json();
+  const f=j.files && j.files[GH_FILE];
+  if(!f) return null;
+  if(f.truncated && f.raw_url){ const rr=await fetchT(f.raw_url, {cache:'no-store'}, 15000); return await rr.json(); }
+  return JSON.parse(f.content);
+}
+async function ghWrite(url, data){
+  const {id,token}=ghParts(url);
+  if(!token) throw new Error('no GitHub key saved on this device');
+  const body={files:{}}; body.files[GH_FILE]={content:JSON.stringify(data)};
+  const r=await fetchT(GH_API+'/'+id, {method:'PATCH', headers:ghHeaders(token,true), body:JSON.stringify(body)}, 20000);
+  if(r.status===401) throw new Error('GitHub refused your key');
+  if(!r.ok) throw new Error('GitHub replied '+r.status);
+}
+async function ghCreate(token){
+  const dump=await buildDump();
+  const files={}; files[GH_FILE]={content:JSON.stringify(dump)};
+  const r=await fetchT(GH_API, {method:'POST', headers:ghHeaders(token,true),
+    body:JSON.stringify({description:'Day Boards sync', public:false, files})}, 20000);
+  if(r.status===401) throw new Error('GitHub refused that key. Copy it again, and make sure the gist box was ticked.');
+  if(!r.ok) throw new Error('GitHub replied '+r.status);
+  const j=await r.json();
+  if(!j || !j.id) throw new Error('GitHub sent no id back');
+  return 'gh:'+j.id+'.'+token;
+}
+function appKeyOf(u){ return 'dbsync:'+String(u).slice(4); }
+async function transportRead(url){
+  if(isGhUrl(url)) return ghRead(url);
+  if(isAppUrl(url)){
+    if(!Store.cloud) throw new Error('this window has no app storage');
+    try{ const r=await window.storage.get(appKeyOf(url), true); return (r && r.value) ? JSON.parse(r.value) : null; }
+    catch(e){ return null; }                       // nothing stored under that code yet
+  }
+  const res=await fetchT(url, {headers:{'Accept':'application/json'}, cache:'no-store'}, 15000);
+  if(res.status===404) return null;
+  if(!res.ok) throw new Error('could not read (HTTP '+res.status+')');
+  try{ return await res.json(); }catch(e){ return null; }
+}
+async function transportWrite(url, data){
+  if(isGhUrl(url)) return ghWrite(url, data);
+  if(isAppUrl(url)){
+    if(!Store.cloud) throw new Error('this window has no app storage');
+    await window.storage.set(appKeyOf(url), JSON.stringify(data), true);
+    return;
+  }
+  const put=await fetchT(url, {method:'PUT', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(data)}, 20000);
+  if(!put.ok) throw new Error('could not save (HTTP '+put.status+')');
+}
+function codeFromUrl(u){
+  u=String(u||'');
+  if(isGhUrl(u)) return 'GH-'+u.slice(3);
+  if(isAppUrl(u)) return u.slice(4);
+  let m=u.match(/jsonblob\.com\/api\/jsonBlob\/([A-Za-z0-9_-]+)/i);       if(m) return 'JB-'+m[1];
+  m=u.match(/jsonstorage\.net\/v1\/json\/([A-Za-z0-9-]+)\/([A-Za-z0-9-]+)/i); if(m) return 'JS-'+m[1]+'_'+m[2];
+  m=u.match(/kvdb\.io\/([A-Za-z0-9_-]+)\//i);                                  if(m) return 'KV-'+m[1];
+  return u;
+}
+function urlFromCode(v){
+  v=String(v||'').trim().replace(/\s+/g,'');
+  if(!v) return '';
+  if(/^app:/i.test(v)) return 'app:'+v.slice(4).toUpperCase();
+  if(/^AP-/i.test(v)) return 'app:'+v.toUpperCase();
+  if(/^GH-/i.test(v)) return 'gh:'+v.slice(3);
+  if(/^gh:/i.test(v)) return v;
+  if(/^https?:\/\//i.test(v)) return v.replace(/^http:/i,'https:');
+  let m=v.match(/^JB-(.+)$/i);            if(m) return SYNC_HOST+m[1];
+  m=v.match(/^JS-([^_]+)_(.+)$/i);        if(m) return SYNC_ALT+'/'+m[1]+'/'+m[2];
+  m=v.match(/^KV-(.+)$/i);                if(m) return 'https://kvdb.io/'+m[1]+'/db';
+  return SYNC_HOST+v.replace(/[^A-Za-z0-9_-]/g,'');
+}
+function syncCode(){ return S.sync.url ? codeFromUrl(S.sync.url) : ''; }
+async function fetchT(url, opts, ms){
+  const o=Object.assign({}, opts||{});
+  try{ const c=new AbortController(); o.signal=c.signal; const t=setTimeout(()=>c.abort(), ms||15000);
+       const r=await fetch(url,o); clearTimeout(t); return r; }
+  catch(e){ if(e.name==='AbortError') throw new Error('the service did not answer in time'); throw e; }
+}
+async function probeNet(){
+  if(S.netOut!==null) return S.netOut;
+  try{ await fetchT(SYNC_HOST+'probe', {method:'GET', cache:'no-store'}, 6000); S.netOut=true; }
+  catch(e){ S.netOut=false; }
+  return S.netOut;
+}
+function dumpHash(o){ const c=Object.assign({},o); delete c.savedAt; const t=JSON.stringify(c); let h=0; for(let i=0;i<t.length;i++) h=(h*31+t.charCodeAt(i))|0; return h+':'+t.length; }
+function setSyncStatus(t){
+  const el=document.getElementById('syncchip'); if(!el) return;
+  el.textContent = t || (S.sync.url ? (S.sync.lastAt ? 'synced '+new Date(S.sync.lastAt).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) : 'sync on') : '');
+}
+function queueSync(){
+  if(!S.sync.url) return;
+  clearTimeout(syncT); syncT=setTimeout(()=>syncNow(true), isAppUrl(S.sync.url)?6000:45000);
+}
+function mergeDumps(A, B){
+  A=A||{}; B=B||{};
+  const out={ v:1, savedAt:new Date().toISOString(), app:null, cfgs:{}, logs:{} };
+  const a=A.app||{people:[]}, b=B.app||{people:[]};
+  const newer=(a.u||0)>=(b.u||0)?a:b, older=newer===a?b:a;
+  const people=[], seen=new Set();
+  for(const p of (newer.people||[])){ people.push({id:p.id,name:p.name}); seen.add(p.id); }
+  for(const p of (older.people||[])) if(!seen.has(p.id)){ people.push({id:p.id,name:p.name}); seen.add(p.id); }
+  out.app={ people, active:(seen.has(newer.active)?newer.active:(people[0]&&people[0].id)), theme:newer.theme||'dark', u:Math.max(a.u||0,b.u||0) };
+  for(const pid of new Set([...Object.keys(A.cfgs||{}), ...Object.keys(B.cfgs||{})])){
+    const ca=(A.cfgs||{})[pid], cb=(B.cfgs||{})[pid];
+    out.cfgs[pid] = !ca ? cb : !cb ? ca : ((ca.u||0)>=(cb.u||0) ? ca : cb);
+  }
+  for(const lk of new Set([...Object.keys(A.logs||{}), ...Object.keys(B.logs||{})])){
+    const la=(A.logs||{})[lk]||{}, lb=(B.logs||{})[lk]||{}, m={};
+    for(const day of new Set([...Object.keys(la), ...Object.keys(lb)])){
+      const da=la[day]||{}, db=lb[day]||{}, dm={};
+      for(const k of new Set([...Object.keys(da), ...Object.keys(db)])){
+        const ea=da[k], eb=db[k];
+        dm[k] = !ea ? eb : !eb ? ea : ((ea.u||0)>=(eb.u||0) ? ea : eb);   // newest edit wins, per task per day
+      }
+      m[day]=dm;
+    }
+    out.logs[lk]=m;
+  }
+  return out;
+}
+async function applyDump(d){
+  S.app = d.app || S.app;
+  if(!S.app.people.length) return;
+  if(!S.app.people.some(p=>p.id===S.app.active)) S.app.active=S.app.people[0].id;
+  await setJSON(K_APP, S.app);
+  for(const pid in (d.cfgs||{})) if(d.cfgs[pid]) await setJSON(cfgKey(pid), d.cfgs[pid]);
+  for(const lk in (d.logs||{})){ S.logs[lk]=d.logs[lk]; await setJSON(lk, d.logs[lk]); }
+  if((d.cfgs||{})[S.app.active]) S.cfg=d.cfgs[S.app.active];
+  document.documentElement.dataset.theme = S.app.theme || 'dark';
+  await ensureMonth(S.app.active, monthOf(S.date));
+}
+function hasAnyWork(dump){
+  for(const lk in (dump.logs||{})){
+    const log=dump.logs[lk]||{};
+    for(const day in log){ const rec=log[day]||{};
+      for(const k in rec){ const e=rec[k]||{}; if((e.s||0)>0 || e.d) return true; } }
+  }
+  return false;
+}
+async function syncNow(quiet, joining){
+  if(!S.sync.url || syncing) return;
+  syncing=true;
+  try{
+    flush();
+    const local = await buildDump();
+    const h = dumpHash(local);
+    const stale = (Date.now()-(S.sync.lastAt||0)) > (isAppUrl(S.sync.url)?40000:600000);
+    if(quiet && !joining && h===S.sync.pushHash && !stale){ syncing=false; return; }   // nothing new here, and we looked recently
+    setSyncStatus('syncing…');
+    const remote = await transportRead(S.sync.url);
+    // Joining from a device that has nothing of its own? Take the code's data as-is,
+    // so this device stops showing the empty boards it seeded on first run.
+    const merged = !(remote && remote.app) ? local
+      : (joining && !hasAnyWork(local)) ? remote
+      : mergeDumps(local, remote);
+    const changed = JSON.stringify(merged)!==JSON.stringify(local);
+    if(changed){ await applyDump(merged); }
+    await transportWrite(S.sync.url, merged);
+    S.sync.lastAt=Date.now(); S.sync.pushHash=dumpHash(merged); await setJSON('todo:sync', S.sync);
+    setSyncStatus();
+    if(changed && !S.sheet) render();
+    if(!quiet) toast(changed?'Synced — pulled in changes from your other device':'Synced');
+  }catch(err){
+    setSyncStatus('sync failed');
+    if(!quiet) toast('Sync failed: '+err.message);
+    if(!quiet) openSheet(`<h3>Sync could not go through</h3>
+      <p class="note">${esc(err.message)}</p>
+      <p class="note">${openedFrom()==='web' || Store.cloud
+        ? 'That looks like a passing network problem. Your data on this device is untouched — press Sync now again in a moment.'
+        : 'This page has no web address (the bar says content:// or file://), so storage services refuse it. Open the app inside Claude, or give the file a web address — Setup → Use it as a proper app has the steps. Your data on this device is untouched either way.'}</p>
+      <div class="sheet-foot"><button class="btn" data-act="diagnose">Check this device</button>
+      <button class="btn sec" data-act="sheet-close">Close</button></div>`);
+  }finally{ syncing=false; }
+}
+async function createSyncCode(){
+  const dump = await buildDump();
+  const body = JSON.stringify(dump);
+  const tried = [];
+  // 0. The app's own shared store. No internet needed, so it works inside the app window.
+  if(Store.cloud){
+    try{
+      const code='AP-'+(Math.random().toString(36).slice(2,7)+Math.random().toString(36).slice(2,7)).toUpperCase();
+      const url='app:'+code;
+      await transportWrite(url, dump);
+      const back=await transportRead(url);
+      if(back && back.app) return url;
+      tried.push('The app store took it but handed nothing back');
+    }catch(err){ tried.push('App store: '+(err.message||'refused')); }
+  } else {
+    tried.push('This window has no app storage to use');
+  }
+  // 1. JSON Blob replies with the address in a header, which some browsers keep from the page.
+  try{
+    const r = await fetchT(SYNC_HOST.slice(0,-1), {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body});
+    if(r.ok){
+      let loc = r.headers.get('Location')||r.headers.get('location')||r.headers.get('X-jsonblob')||r.headers.get('x-jsonblob');
+      if(loc){
+        if(!/^https?:/i.test(loc)) loc = SYNC_HOST+loc;
+        return loc.replace(/^http:/i,'https:');
+      }
+      tried.push('JSON Blob saved it but the browser hid the address');
+    } else tried.push('JSON Blob refused (HTTP '+r.status+')');
+  }catch(err){ tried.push('JSON Blob unreachable ('+(err.message||'network')+')'); }
+  // 2. JsonStorage puts the address in the reply itself, so nothing can hide it.
+  try{
+    const r = await fetchT(SYNC_ALT, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body});
+    if(r.ok){
+      const j = await r.json();
+      if(j && j.uri) return String(j.uri).replace(/^http:/i,'https:');
+      tried.push('JsonStorage gave no address back');
+    } else tried.push('JsonStorage refused (HTTP '+r.status+')');
+  }catch(err){ tried.push('JsonStorage unreachable ('+(err.message||'network')+')'); }
+  tried.push('kvdb and JsonStorage now want an account of their own, so they were skipped');
+  const e=new Error(tried.join('. ')); e.tried=tried; throw e;
+}
+async function verifyCode(url){
+  const j = await transportRead(url);
+  if(!j) throw new Error('that code has nothing stored against it');
+  return j;
+}
+
+
+/* =========================================================
+   sheet (modal)
+   ========================================================= */
+function openSheet(html, data){ S.sheet=data||{}; $('#sheet').innerHTML=html; $('#overlay').hidden=false; }
+function closeSheet(answer){
+  const s=S.sheet; $('#overlay').hidden=true; $('#sheet').innerHTML=''; S.sheet=null;
+  if(s && s.resolve) s.resolve(answer===true);
+}
+function ask(title, msg, okLabel){
+  return new Promise(resolve=>{
+    openSheet(`<h3>${esc(title)}</h3><p class="note">${esc(msg)}</p>
+      <div class="sheet-foot">
+        <button class="btn" data-act="ask-yes">${esc(okLabel||'Delete')}</button>
+        <button class="btn sec" data-act="ask-no">Keep it</button>
+      </div>`, {resolve});
+  });
+}
+function showFatal(msg){
+  const el=document.getElementById('fatal'); if(!el) return;
+  el.hidden=false; el.textContent='Something went wrong: '+msg;
+}
+window.addEventListener('error', e=>showFatal(e.message||'script error'));
+window.addEventListener('unhandledrejection', e=>showFatal((e.reason&&e.reason.message)||String(e.reason)));
+function openTaskSheet(key){
+  const [bId,tId]=key.split(':');
+  const b=S.cfg.boards.find(x=>x.id===bId); if(!b) return;
+  const t=b.tasks.find(x=>x.id===tId); if(!t) return;
+  const r=t.repeat||{type:'daily',days:[1,2,3,4,5],n:2,from:today()};
+  const s=secondsOf(S.app.active,S.date,key);
+  openSheet(`
+    <h3>${esc(b.title)} · ${esc(t.title)}</h3>
+    <p class="note" style="margin-top:2px">${longDate(S.date)}</p>
+    <div class="field"><label>Task name</label><input type="text" id="f-title" value="${esc(t.title)}"></div>
+    <div class="field"><label>Time on this day</label>
+      <input type="text" id="f-time" value="${fmtHMS(s)}" placeholder="hh:mm:ss">
+      <p class="note">Type 1:30:00, or 45m, or just 45 for minutes.</p></div>
+    <div class="field"><label>Repeats</label>
+      <select id="f-rep">
+        ${[['daily','Every day'],['weekdays','Monday to Friday'],['custom','Chosen days'],['everyn','Every N days'],['once','One day only']]
+          .map(([v,l])=>`<option value="${v}" ${r.type===v?'selected':''}>${l}</option>`).join('')}
+      </select></div>
+    <div class="field" id="f-days" ${r.type==='custom'?'':'hidden'}><label>Days</label>
+      <div class="days">${[1,2,3,4,5,6,0].map(d=>`<button class="dayc" data-act="dayc" data-d="${d}" aria-pressed="${(r.days||[]).includes(d)}">${DOW[(d+6)%7][0]}</button>`).join('')}</div></div>
+    <div class="field" id="f-nwrap" ${r.type==='everyn'?'':'hidden'}><label>Repeat every … days</label>
+      <input type="text" id="f-n" value="${r.n||2}"></div>
+    <div class="field"><label><input type="checkbox" id="f-apply" style="width:auto;margin-right:7px">Use this repeat for every task on this board</label></div>
+    <div class="sheet-foot">
+      <button class="btn" data-act="task-save">Save changes</button>
+      <button class="btn sec" data-act="sheet-close">Cancel</button>
+    </div>
+    <div style="text-align:center;margin-top:10px"><button class="linkish" data-act="task-del-sheet">Delete this task</button></div>`,
+    {key, days:(r.days||[]).slice()});
+  $('#f-rep').addEventListener('change',e=>{
+    $('#f-days').hidden = e.target.value!=='custom';
+    $('#f-nwrap').hidden = e.target.value!=='everyn';
+  });
+}
+// Variable-width LZW + base64, so a whole tracker fits in a WhatsApp message.
+function packText(str){
+  const bytes=new TextEncoder().encode(str);
+  const dict=new Map(); for(let i=0;i<256;i++) dict.set(String.fromCharCode(i),i);
+  let next=256, width=9, w='';
+  let bitBuf=0, bitCnt=0; const out=[];
+  const emit=code=>{ bitBuf=(bitBuf<<width)|code; bitCnt+=width;
+    while(bitCnt>=8){ bitCnt-=8; out.push((bitBuf>>bitCnt)&255); } };
+  for(let i=0;i<bytes.length;i++){
+    const c=String.fromCharCode(bytes[i]), wc=w+c;
+    if(dict.has(wc)){ w=wc; continue; }
+    emit(dict.get(w));
+    if(next<65536){ dict.set(wc,next++); if(next>(1<<width) && width<16) width++; }
+    w=c;
+  }
+  if(w!=='') emit(dict.get(w));
+  if(bitCnt>0) out.push((bitBuf<<(8-bitCnt))&255);
+  let bin=''; for(let i=0;i<out.length;i+=4096) bin+=String.fromCharCode.apply(null,out.slice(i,i+4096));
+  return 'DB1'+btoa(bin).replace(/=+$/,'');
+}
+function unpackText(code){
+  code=String(code||'').trim().replace(/\s+/g,'');
+  if(code.slice(0,3)!=='DB1') throw new Error('not a transfer code');
+  const bin=atob(code.slice(3)); const bytes=[]; for(let i=0;i<bin.length;i++) bytes.push(bin.charCodeAt(i));
+  const dict=[]; for(let i=0;i<256;i++) dict[i]=String.fromCharCode(i);
+  let next=256, width=9, bitBuf=0, bitCnt=0, pos=0;
+  const read=()=>{ while(bitCnt<width){ if(pos>=bytes.length) return -1; bitBuf=(bitBuf<<8)|bytes[pos++]; bitCnt+=8; }
+    bitCnt-=width; const v=(bitBuf>>bitCnt)&((1<<width)-1); bitBuf&=(1<<bitCnt)-1; return v; };
+  let prev=read(); if(prev<0) throw new Error('empty code');
+  let w=dict[prev]; const parts=[w];
+  for(;;){
+    const k=read(); if(k<0) break;
+    let entry;
+    if(dict[k]!==undefined) entry=dict[k];
+    else if(k===next) entry=w+w[0];
+    else throw new Error('damaged code');
+    parts.push(entry);
+    if(next<65536){ dict[next++]=w+entry[0]; if(next+1>(1<<width) && width<16) width++; }
+    w=entry;
+  }
+  const joined=parts.join(''); const arr=new Uint8Array(joined.length);
+  for(let i=0;i<joined.length;i++) arr[i]=joined.charCodeAt(i)&255;
+  return new TextDecoder().decode(arr);
+}
+
+async function runDiagnostics(){
+  const L=[];
+  const where={both:'app storage + this browser', cloud:'app storage only', local:'this browser only', memory:'NOWHERE — nothing can be kept here'};
+  L.push('Saving to: '+(where[Store.kind]||Store.kind));
+  const probe='todo:probe', val='v'+Date.now();
+  let back=null;
+  try{ await Store.set(probe,val); back=await Store.get(probe); await Store.del(probe); }catch(e){}
+  L.push('Write-then-read test: '+(back!==val ? 'FAILED' : Store.kind==='memory' ? 'works in memory only — lost when the page closes' : 'passed'));
+  L.push('People on this device: '+S.app.people.length);
+  L.push('Boards for '+((S.app.people.find(p=>p.id===S.app.active)||{}).name||'?')+': '+S.cfg.boards.length);
+  let recs=0, secs=0;
+  for(const lk in S.logs){ const log=S.logs[lk]||{};
+    for(const d in log){ const rec=log[d]||{};
+      for(const k in rec){ recs++; secs+=(rec[k].s||0); } } }
+  L.push('Records loaded: '+recs+(secs?' ('+fmtHM(secs)+' logged this month)':''));
+  L.push('Sync: '+(S.sync.url ? ('ON, code '+syncCode()+(S.sync.lastAt?' · last synced '+new Date(S.sync.lastAt).toLocaleString():' · never synced yet')) : 'OFF'));
+  if(Store.cloud){
+    try{ const k='dbsync:probe'+Date.now(); await window.storage.set(k,'1',true); await window.storage.get(k,true); await window.storage.delete(k,true);
+      L.push('App store channel: working — sync codes work here'); }
+    catch(err){ L.push('App store channel: not usable — '+(err.message||'refused')); }
+  } else L.push('App store channel: not present in this window');
+  try{ await fetchT(SYNC_HOST+'probe', {method:'GET', cache:'no-store'}, 6000);
+    L.push('Internet channel: reachable'); }
+  catch(err){ L.push('Internet channel: BLOCKED — '+(err.message||'refused')); }
+  L.push('Page address: '+String(location.href).slice(0,60));
+  return L;
+}
+async function absorbDump(incoming){
+  if(!incoming || !incoming.app || !incoming.app.people) throw new Error('that is not a Day Boards backup');
+  const local = await buildDump();
+  const merged = hasAnyWork(local) ? mergeDumps(local, incoming) : incoming;
+  await applyDump(merged);
+  flush(); queueSync();
+  let recs=0; for(const lk in S.logs){ const lg=S.logs[lk]||{}; for(const d in lg) recs+=Object.keys(lg[d]||{}).length; }
+  return { people:S.app.people.length, records:recs, merged:hasAnyWork(local) };
+}
+async function buildDump(){
+  const dump={ v:1, savedAt:new Date().toISOString(), app:S.app, cfgs:{}, logs:{} };
+  for(const p of S.app.people){
+    dump.cfgs[p.id] = p.id===S.app.active ? S.cfg : await getJSON(cfgKey(p.id), null);
+    const keys=await Store.list('todo:log:'+p.id+':');
+    for(const k of keys) dump.logs[k]= await getJSON(k,{});
+    for(const k in S.logs) if(k.startsWith('todo:log:'+p.id+':')) dump.logs[k]=S.logs[k];
+  }
+  // strip rows a timer created but never filled, so the shared copy stays small
+  for(const lk in dump.logs){
+    const log=dump.logs[lk]||{}, keep={};
+    for(const day in log){
+      const rec=log[day]||{}, kept={};
+      for(const k in rec){ const e=rec[k]||{}; if((e.s||0)>0 || e.d || e.u) kept[k]=e; }
+      if(Object.keys(kept).length) keep[day]=kept;
+    }
+    dump.logs[lk]=keep;
+  }
+  return dump;
+}
+function toast(msg){
+  const el=$('#toast'); el.textContent=msg; el.hidden=false;
+  clearTimeout(el._t); el._t=setTimeout(()=>{el.hidden=true;},2200);
+}
+
+/* =========================================================
+   events
+   ========================================================= */
+document.addEventListener('click', async e=>{
+  const el=e.target.closest('[data-act]'); if(!el) return;
+  const a=el.dataset.act;
+
+  if(a==='theme'){ S.app.theme = (S.app.theme==='dark'?'light':'dark');
+    document.documentElement.dataset.theme=S.app.theme; saveApp(); return; }
+
+  if(a==='view'){ S.view=el.dataset.view; render(); return; }
+
+  if(a==='person'){
+    if(el.dataset.id===S.app.active && S.view!=='setup') return;
+    S.app.active=el.dataset.id; saveApp();
+    S.cfg = await getJSON(cfgKey(S.app.active), {boards:seedBoards()});
+    await ensureMonth(S.app.active, monthOf(S.date));
+    if(S.view==='setup') S.view='today';
+    render(); return;
+  }
+  if(a==='add-person-copy' || a==='add-person-blank'){
+    const pid=uid('p'); const name='Person '+(S.app.people.length+1);
+    const boards = a==='add-person-copy'
+      ? JSON.parse(JSON.stringify(S.cfg.boards))
+      : seedBoards();
+    S.app.people.push({id:pid,name}); S.app.active=pid; S.cfg={boards};
+    await setJSON(cfgKey(pid), S.cfg); await setJSON(K_APP, S.app);
+    await ensureMonth(pid, monthOf(S.date));
+    S.view='today'; render(); toast(name+' added'); return;
+  }
+  if(a==='person-del'){
+    const id=el.dataset.id;
+    if(S.app.people.length===1){ toast('Keep at least one person'); return; }
+    const p=S.app.people.find(x=>x.id===id);
+    if(!await ask('Delete '+p.name+'?','This removes their boards and every time recorded for them.','Delete person')) return;
+    S.app.people=S.app.people.filter(x=>x.id!==id);
+    if(S.app.active===id){ S.app.active=S.app.people[0].id; S.cfg=await getJSON(cfgKey(S.app.active),{boards:seedBoards()}); }
+    Store.del(cfgKey(id));
+    for(const k of Object.keys(S.logs)) if(k.startsWith('todo:log:'+id+':')){ Store.del(k); delete S.logs[k]; }
+    const keys = await Store.list('todo:log:'+id+':'); for(const k of keys) Store.del(k);
+    await setJSON(K_APP,S.app); render(); return;
+  }
+
+  if(a==='date'){ await gotoDate(addDays(S.date, +el.dataset.n)); return; }
+  if(a==='date-today'){ await gotoDate(today()); return; }
+  if(a==='showall'){ S.showAll=!S.showAll; renderToday(); return; }
+
+  if(a==='toggle'){
+    const key=el.dataset.key;
+    await ensureMonth(S.app.active, monthOf(S.date));
+    const en=entryOf(S.app.active,S.date,key,true); en.d = en.d?0:1; stamp(en);
+    if(en.d && S.running && S.running.key===key && S.running.dk===S.date && S.running.pid===S.app.active) await stopTimer(true);
+    saveLog(logKey(S.app.active,monthOf(S.date)));
+    renderToday(); paintRunChip(); return;
+  }
+  if(a==='timer'){
+    const key=el.dataset.key;
+    const on = S.running && S.running.pid===S.app.active && S.running.dk===S.date && S.running.key===key;
+    if(on) await stopTimer(); else await startTimer(key);
+    return;
+  }
+  if(a==='stop-run'){ await stopTimer(); return; }
+
+  if(a==='unit'){ S.report.unit=el.dataset.unit; renderReports(); return; }
+  if(a==='period'){
+    const n=+el.dataset.n, u=S.report.unit;
+    S.report.anchor = u==='week' ? addDays(startOfWeek(S.report.anchor),7*n)
+      : u==='month' ? addMonths(startOfMonth(S.report.anchor),n)
+      : ((+S.report.anchor.slice(0,4)+n)+'-01-01');
+    renderReports(); return;
+  }
+  if(a==='period-now'){ S.report.anchor=today(); renderReports(); return; }
+  if(a==='everyone'){ S.report.everyone=!S.report.everyone; renderReports(); return; }
+  if(a==='csv'){
+    const text = window.__csv ? window.__csv() : '';
+    try{ await navigator.clipboard.writeText(text); toast('Report copied'); }
+    catch(err){ openSheet(`<h3>Report as CSV</h3><div class="field"><textarea>${esc(text)}</textarea></div>
+      <div class="sheet-foot"><button class="btn" data-act="sheet-close">Close</button></div>`); }
+    return;
+  }
+
+  if(a==='board-add'){
+    const n=S.cfg.boards.length+1;
+    S.cfg.boards.push({id:uid('b'), title:'Board '+n,
+      tasks:[1,2,3,4,5].map(k=>({id:uid('t'), title:'Task'+k, repeat:{type:'daily',days:[1,2,3,4,5],n:2,from:today()}}))});
+    saveCfg(); render(); return;
+  }
+  if(a==='board-dec'){
+    if(S.cfg.boards.length<=1){ toast('Keep at least one board'); return; }
+    const b=S.cfg.boards[S.cfg.boards.length-1];
+    if(!await ask('Remove '+b.title+'?','It is the last board on the list. Time already recorded stays in past reports.','Remove board')) return;
+    S.cfg.boards.pop(); saveCfg(); render(); return;
+  }
+  if(a==='task-dec'){
+    const b=S.cfg.boards.find(x=>x.id===el.dataset.b);
+    if(!b || !b.tasks.length){ return; }
+    if(b.tasks.length<=1){ toast('Keep at least one task'); return; }
+    const t=b.tasks[b.tasks.length-1];
+    if(!await ask('Remove '+t.title+'?','It is the last task on '+b.title+'. Time already recorded stays in past reports.','Remove task')) return;
+    b.tasks.pop(); saveCfg(); render(); return;
+  }
+  if(a==='board-del'){
+    if(S.cfg.boards.length<=1){ toast('Keep at least one board'); return; }
+    const b=S.cfg.boards.find(x=>x.id===el.dataset.b);
+    if(!await ask('Delete the board '+b.title+'?','Time already recorded on it still shows in past reports as deleted tasks.','Delete board')) return;
+    S.cfg.boards=S.cfg.boards.filter(x=>x.id!==el.dataset.b); saveCfg(); render(); return;
+  }
+  if(a==='task-add'){
+    const b=S.cfg.boards.find(x=>x.id===el.dataset.b); if(!b) return;
+    b.tasks.push({id:uid('t'), title:'Task'+(b.tasks.length+1), repeat:{type:'daily',days:[1,2,3,4,5],n:2,from:today()}});
+    saveCfg(); render(); return;
+  }
+  if(a==='task-del'){
+    const b=S.cfg.boards.find(x=>x.id===el.dataset.b); if(!b) return;
+    if(b.tasks.length<=1){ toast('Keep at least one task'); return; }
+    const t=b.tasks.find(x=>x.id===el.dataset.t);
+    if(!await ask('Delete '+t.title+'?','It goes from every day from now on. Time already recorded stays in past reports.','Delete task')) return;
+    b.tasks=b.tasks.filter(x=>x.id!==el.dataset.t); saveCfg(); render(); return;
+  }
+  if(a==='task-del-sheet'){
+    const key=S.sheet && S.sheet.key; if(!key) return;
+    const [bId,tId]=key.split(':'); const b=S.cfg.boards.find(x=>x.id===bId); if(!b) return;
+    const t=b.tasks.find(x=>x.id===tId); closeSheet();
+    if(b.tasks.length<=1){ toast('Keep at least one task'); return; }
+    if(!await ask('Delete '+t.title+'?','It goes from every day from now on. Time already recorded stays in past reports.','Delete task')) return;
+    b.tasks=b.tasks.filter(x=>x.id!==tId); saveCfg(); render(); return;
+  }
+  if(a==='edit-task'){ openTaskSheet(el.dataset.key); return; }
+
+  if(a==='dayc'){
+    const d=+el.dataset.d, on=el.getAttribute('aria-pressed')==='true';
+    el.setAttribute('aria-pressed', !on);
+    const set=new Set(S.sheet.days||[]); on?set.delete(d):set.add(d); S.sheet.days=[...set];
+    return;
+  }
+  if(a==='task-save'){
+    const {key}=S.sheet; const [bId,tId]=key.split(':');
+    const b=S.cfg.boards.find(x=>x.id===bId); const t=b.tasks.find(x=>x.id===tId);
+    t.title = ($('#f-title').value||'').trim() || t.title;
+    const rep = { type:$('#f-rep').value, days:(S.sheet.days||[]).slice(), n:clamp(parseInt($('#f-n').value)||2,1,365), from:t.repeat&&t.repeat.from||today() };
+    if(rep.type==='once'||rep.type==='everyn') rep.from = S.date;
+    t.repeat = rep;
+    if($('#f-apply').checked) b.tasks.forEach(x=>{ x.repeat=JSON.parse(JSON.stringify(rep)); });
+    const secs = parseTime($('#f-time').value);
+    await ensureMonth(S.app.active, monthOf(S.date));
+    if(S.running && S.running.pid===S.app.active && S.running.dk===S.date && S.running.key===key) await stopTimer(true);
+    const en=entryOf(S.app.active,S.date,key,true); en.s=Math.max(0,Math.round(secs)); stamp(en);
+    saveLog(logKey(S.app.active,monthOf(S.date))); saveCfg();
+    closeSheet(); render(); toast('Saved'); return;
+  }
+  if(a==='sheet-close'){ closeSheet(); return; }
+  if(a==='ask-yes'){ closeSheet(true); return; }
+  if(a==='ask-no'){ closeSheet(false); return; }
+
+  if(a==='stale'){
+    const run=S.sheet.run, mode=el.dataset.mode;
+    const full=Math.floor((Date.now()-run.startedAt)/1000);
+    const add = mode==='all'?full : mode==='1h'?3600 : 0;
+    if(add){ await ensureMonth(run.pid, monthOf(run.dk));
+      const en=entryOf(run.pid,run.dk,run.key,true); en.s=(en.s||0)+add; stamp(en); saveLog(logKey(run.pid,monthOf(run.dk))); }
+    S.running=null; Store.del(K_RUN); closeSheet(); render();
+    toast(add?fmtHMS(add)+' added':'Timer discarded'); return;
+  }
+
+  if(a==='gh-setup'){
+    openSheet(`<h3>Sync through GitHub</h3>
+      <p class="note">One key, made once, then both devices stay level on their own.</p>
+      <ol class="note" style="padding-left:18px;line-height:1.9">
+        <li>Open <b>github.com</b> → your picture → <b>Settings</b>.</li>
+        <li>Scroll to the bottom: <b>Developer settings</b>.</li>
+        <li><b>Personal access tokens</b> → <b>Tokens (classic)</b> → <b>Generate new token (classic)</b>.</li>
+        <li>Note: anything. Expiration: <b>No expiration</b>. Tick only the <b>gist</b> box.</li>
+        <li>Generate, then copy the key that appears — it starts with <b>ghp_</b> and is shown once.</li>
+      </ol>
+      <div class="field"><label>Paste the key here</label><input type="text" id="f-gh" placeholder="ghp_…" value="${esc(S.ghToken||'')}"></div>
+      <div class="sheet-foot"><button class="btn" data-act="gh-create">Turn on sync</button>
+      <button class="btn sec" data-act="sheet-close">Cancel</button></div>`);
+    return;
+  }
+  if(a==='gh-create'){
+    const token=(($('#f-gh')||{}).value||'').trim();
+    if(!token){ toast('Paste the key first'); return; }
+    openSheet(`<h3>Setting up…</h3><p class="note">Asking GitHub to hold your boards.</p>`);
+    try{
+      const url=await ghCreate(token);
+      await verifyCode(url);
+      S.ghToken=token; await setJSON('todo:ghtoken', token);
+      S.sync={url, lastAt:Date.now(), pushHash:''}; await setJSON('todo:sync', S.sync);
+      setSyncStatus(); render();
+      openSheet(`<h3>Sync is on</h3>
+        <p class="note">Send this code to your other device, open the app there, and press <b>I already have a code</b>. Nothing else to set up — the key is inside it.</p>
+        <div class="field"><textarea id="f-code" readonly style="min-height:80px">${esc(syncCode())}</textarea></div>
+        <p class="note">Treat this like a password: it opens your gists. Send it only to yourself.</p>
+        <div class="sheet-foot"><button class="btn" data-act="sync-copy">Copy code</button>
+        <button class="btn sec" data-act="sheet-close">Done</button></div>`);
+    }catch(err){
+      openSheet(`<h3>GitHub would not take it</h3>
+        <p class="note">${esc(err.message||'unknown error')}</p>
+        <p class="note">The usual causes: the key was copied with a piece missing, the <b>gist</b> box was not ticked, or the token has expired. Make a fresh one and try again.</p>
+        <div class="sheet-foot"><button class="btn" data-act="gh-setup">Try again</button>
+        <button class="btn sec" data-act="sheet-close">Close</button></div>`);
+    }
+    return;
+  }
+  if(a==='sync-create'){
+    openSheet(`<h3>Setting up sync…</h3><p class="note" id="f-step">Saving your boards to the shared spot. This takes a few seconds.</p>`);
+    try{
+      const url=await createSyncCode();
+      const step=$('#f-step'); if(step) step.textContent='Checking the code works…';
+      try{ await verifyCode(url); }
+      catch(v){
+        const e=new Error('made the code but could not read it back: '+v.message);
+        e.tried=[codeFromUrl(url)+' was created, but reading it straight back gave: '+v.message];
+        e.halfway=url; throw e;
+      }
+      S.sync={url, lastAt:Date.now(), pushHash:''}; await setJSON('todo:sync', S.sync);
+      setSyncStatus(); render();
+      openSheet(`<h3>Sync is on</h3>
+        <p class="note">Here is your code. On your other device: open this same app, go to Setup, tap <b>I already have a code</b>, and type it in exactly as it appears here.</p>
+        <div class="field"><input type="text" id="f-code" readonly value="${esc(syncCode())}" style="font-family:var(--mono);font-size:14px;letter-spacing:.04em"></div>
+        <p class="note">Keep it somewhere safe — it is the only way back to this data. Easiest way across: copy it and send it to yourself on WhatsApp or email, then paste it on the other device.</p>
+        <div class="sheet-foot"><button class="btn" data-act="sync-copy">Copy code</button>
+        <button class="btn sec" data-act="sheet-close">Done</button></div>`);
+    }catch(err){
+      if(!err.halfway) S.netOut=false;
+      const list=(err.tried||[err.message||'unknown']).map(x=>'<li>'+esc(x)+'</li>').join('');
+      openSheet(`<h3>${err.halfway?'The code was made but would not read back':(openedFrom()==='web'?'Those free services would not play':'No way out of this window')}</h3>
+        <p class="note">Every channel was tried:</p>
+        <ul class="note" style="padding-left:18px">${list}</ul>
+        <p class="note">${
+          openedFrom()==='web'
+            ? '<b>Nothing is wrong with this page.</b> It has a proper web address, so the fault is with those free services themselves — two of them now demand an account of their own. Use your GitHub account instead: it is free, it will not vanish, and your boards sit in a secret gist only your key can open.'
+          : openedFrom()
+            ? '<b>This file has no proper web address</b> — look at the top of your browser: it says content:// or file://, not https://. Storage services turn away requests from a page like that, which is what the errors above are. Open the app inside Claude instead, where a code works with no internet at all, or put this file on the web and open that address.'
+            : '<b>"Failed to fetch" means the page was never allowed to send the request</b> — it is not your connection and not the services. A preview window inside an app blocks this.'}</p>
+        ${openedFrom()==='web' ? '' : '<p class="note">Two things do work today: open this app <b>inside Claude</b> on both devices, where codes need no internet — or give the file a web address once (Setup → Use it as a proper app). Meanwhile <b>Copy backup as text</b> carries everything across by hand.</p>'}
+        <div class="sheet-foot">${openedFrom()==='web'
+          ? '<button class="btn" data-act="gh-setup">Set up with GitHub</button>'
+          : '<button class="btn" data-act="export">Copy backup as text</button>'}
+        <button class="btn sec" data-act="sheet-close">Close</button></div>`);
+    }
+    return;
+  }
+  if(a==='sync-join'){
+    openSheet(`<h3>Enter your sync code</h3>
+      <p class="note">Use the code from the device you already set up. Whatever is on that device joins up with whatever is on this one — nothing gets thrown away.</p>
+      <div class="field"><label>Sync code</label><input type="text" id="f-join" placeholder="paste the code"></div>
+      <div class="sheet-foot"><button class="btn" data-act="sync-join-save">Connect</button>
+      <button class="btn sec" data-act="sheet-close">Cancel</button></div>`);
+    return;
+  }
+  if(a==='sync-join-save'){
+    const url=urlFromCode($('#f-join') && $('#f-join').value);
+    if(!url){ toast('Type the code first'); return; }
+    if(isGhUrl(url)){ const t=ghParts(url).token; if(t){ S.ghToken=t; await setJSON('todo:ghtoken', t); } }
+    S.sync={url, lastAt:0, pushHash:''}; await setJSON('todo:sync', S.sync);
+    closeSheet(); setSyncStatus('syncing…');
+    const before=S.app.people.length;
+    await syncNow(false, true); render();
+    if(S.sync.lastAt){
+      let recs=0; for(const lk in S.logs){ const lg=S.logs[lk]||{}; for(const dd in lg) recs+=Object.keys(lg[dd]||{}).length; }
+      toast('Connected · '+S.app.people.length+' '+(S.app.people.length===1?'person':'people')+', '+recs+' records'+(S.app.people.length>before?'':''));
+    }
+    return;
+  }
+  if(a==='sync-now'){ await syncNow(false); render(); return; }
+  if(a==='sync-copy'){
+    const box=$('#f-code'); if(!box) return;
+    try{ await navigator.clipboard.writeText(box.value); toast('Code copied'); }
+    catch(err){ box.select(); toast('Press Ctrl+C to copy'); }
+    return;
+  }
+  if(a==='sync-off'){
+    if(!await ask('Stop syncing here?','This device keeps everything it already has, it just stops sharing. Your code still works on the others.','Stop syncing')) return;
+    S.sync={url:'',lastAt:0}; await setJSON('todo:sync', S.sync);
+    setSyncStatus(''); render(); return;
+  }
+  if(a==='banner-hide'){ S.app.hideBanner=1; saveApp(); renderToday(); return; }
+  if(a==='diagnose'){
+    openSheet(`<h3>Checking this device…</h3><div class="diag" id="f-diag">please wait</div>
+      <div class="sheet-foot"><button class="btn sec" data-act="sheet-close">Close</button></div>`);
+    const L=await runDiagnostics();
+    const box=$('#f-diag'); if(!box) return;
+    box.textContent=L.join('\n');
+    const h=$('#sheet h3'); if(h) h.textContent='What this device is doing';
+    const foot=$('#sheet .sheet-foot');
+    if(foot) foot.insertAdjacentHTML('afterbegin','<button class="btn" data-act="diag-copy">Copy this</button>');
+    return;
+  }
+  if(a==='diag-copy'){
+    const box=$('#f-diag'); if(!box) return;
+    try{ await navigator.clipboard.writeText(box.textContent); toast('Copied — paste it to Claude'); }
+    catch(err){ toast('Select the text and copy it'); }
+    return;
+  }
+  if(a==='xfer-copy'){
+    const code = packText(JSON.stringify(await buildDump()));
+    const kb=(code.length/1024).toFixed(1);
+    openSheet(`<h3>Transfer code</h3>
+      <p class="note">Copy this and send it to your other device — WhatsApp to yourself works well. There, open this app and press <b>Paste a transfer code</b>. No internet needed at either end.</p>
+      <div class="field"><textarea id="f-xfer" readonly>${esc(code)}</textarea></div>
+      <p class="note">${code.length.toLocaleString()} characters (${kb} kB).${code.length>60000?' That is close to the limit of a single WhatsApp message — use the backup file instead if it will not send.':''}</p>
+      <div class="sheet-foot"><button class="btn" data-act="xfer-copy-do">Copy</button>
+      <button class="btn sec" data-act="sheet-close">Close</button></div>`);
+    return;
+  }
+  if(a==='xfer-copy-do'){
+    const box=$('#f-xfer'); if(!box) return;
+    try{ await navigator.clipboard.writeText(box.value); toast('Copied — now paste it into WhatsApp'); }
+    catch(err){ box.focus(); box.select(); toast('Press and hold the text, then Copy'); }
+    return;
+  }
+  if(a==='xfer-paste'){
+    openSheet(`<h3>Paste a transfer code</h3>
+      <p class="note">Paste the code from your other device. Anything already on this device is kept — the two are joined, with the newer entry winning where they clash.</p>
+      <div class="field"><textarea id="f-xin" placeholder="DB1…"></textarea></div>
+      <div class="sheet-foot"><button class="btn" data-act="xfer-apply">Bring it in</button>
+      <button class="btn sec" data-act="sheet-close">Cancel</button></div>`);
+    return;
+  }
+  if(a==='xfer-apply'){
+    const raw=($('#f-xin')&&$('#f-xin').value||'').trim();
+    if(!raw){ toast('Paste the code first'); return; }
+    try{
+      const json = raw.slice(0,3)==='DB1' ? unpackText(raw) : raw;
+      const res = await absorbDump(JSON.parse(json));
+      closeSheet(); render();
+      toast((res.merged?'Joined up · ':'Loaded · ')+res.people+' '+(res.people===1?'person':'people')+', '+res.records+' records');
+    }catch(err){
+      toast('That code could not be read: '+err.message);
+    }
+    return;
+  }
+  if(a==='download'){
+    const dump=await buildDump();
+    try{
+      const blob=new Blob([JSON.stringify(dump)],{type:'application/json'});
+      const url=URL.createObjectURL(blob);
+      const link=document.createElement('a');
+      link.href=url; link.download='day-boards-'+today()+'.json';
+      document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),2000);
+      toast('Saved as day-boards-'+today()+'.json — if nothing appeared, use Copy backup as text');
+    }catch(err){ toast('Download blocked here — use Copy backup as text'); }
+    return;
+  }
+  if(a==='export'){
+    const dump=await buildDump();
+    openSheet(`<h3>Backup</h3><p class="note">Copy this text and keep it somewhere safe.</p>
+      <div class="field"><textarea id="f-dump">${esc(JSON.stringify(dump))}</textarea></div>
+      <div class="sheet-foot"><button class="btn" data-act="copy-dump">Copy</button>
+      <button class="btn sec" data-act="sheet-close">Close</button></div>`);
+    return;
+  }
+  if(a==='copy-dump'){ try{ await navigator.clipboard.writeText($('#f-dump').value); toast('Backup copied'); }catch(err){ $('#f-dump').select(); toast('Press Ctrl+C to copy'); } return; }
+  if(a==='import'){
+    openSheet(`<h3>Restore from a backup or code</h3><p class="note">Pick a backup file, or paste backup text or a transfer code. Whatever is already on this device is kept and joined with it.</p>
+      <div class="field"><label>Backup file</label><input type="file" id="f-file" accept="application/json,.json,.txt"></div>
+      <div class="field"><label>Or paste it</label><textarea id="f-in" placeholder="Paste backup text or a DB1… transfer code"></textarea></div>
+      <div class="sheet-foot"><button class="btn" data-act="do-import">Restore</button>
+      <button class="btn sec" data-act="sheet-close">Cancel</button></div>`);
+    const fi=$('#f-file');
+    if(fi) fi.addEventListener('change',()=>{
+      const f=fi.files && fi.files[0]; if(!f) return;
+      const rd=new FileReader();
+      rd.onload=()=>{ const box=$('#f-in'); if(box){ box.value=rd.result; toast('File loaded — press Restore'); } };
+      rd.onerror=()=>toast("Couldn't read that file");
+      rd.readAsText(f);
+    });
+    return;
+  }
+  if(a==='do-import'){
+    const raw=($('#f-in')&&$('#f-in').value||'').trim();
+    try{
+      const json = raw.slice(0,3)==='DB1' ? unpackText(raw) : raw;
+      const res = await absorbDump(JSON.parse(json));
+      closeSheet(); render();
+      toast((res.merged?'Joined up · ':'Restored · ')+res.people+' '+(res.people===1?'person':'people')+', '+res.records+' records');
+    }catch(err){ toast('Could not read that backup: '+err.message); }
+    return;
+  }
+  if(a==='wipe-day'){
+    if(!await ask('Clear '+longDate(S.date)+'?','Every time and tick recorded on this day for this person is removed.','Clear the day')) return;
+    const mk=logKey(S.app.active,monthOf(S.date));
+    if(S.logs[mk]){ delete S.logs[mk][S.date]; saveLog(mk); }
+    if(S.running&&S.running.dk===S.date&&S.running.pid===S.app.active){ S.running=null; Store.del(K_RUN); stopTick(); }
+    render(); toast('Cleared'); return;
+  }
+});
+
+document.addEventListener('change', async e=>{
+  const el=e.target; const inp=el.dataset.inp; if(!inp) return;
+  if(inp==='date'){ await gotoDate(el.value||today()); return; }
+  if(inp==='board-title'){
+    const b=S.cfg.boards.find(x=>x.id===el.dataset.b); if(b){ b.title=el.value.trim()||b.title; saveCfg(); } return;
+  }
+  if(inp==='task-title'){
+    const b=S.cfg.boards.find(x=>x.id===el.dataset.b); const t=b&&b.tasks.find(x=>x.id===el.dataset.t);
+    if(t){ t.title=el.value.trim()||t.title; saveCfg(); paintRunChip(); } return;
+  }
+  if(inp==='person-name'){
+    const p=S.app.people.find(x=>x.id===el.dataset.id); if(p){ p.name=el.value.trim()||p.name; saveApp();
+      $('#people').innerHTML = S.app.people.map(q=>`<button class="chip" data-act="person" data-id="${q.id}" aria-pressed="${q.id===S.app.active}">${esc(q.name)}</button>`).join('')
+        + `<button class="chip add" data-act="add-person-copy" title="Add a person with the same boards">+</button>`; }
+    return;
+  }
+});
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('#overlay').hidden) closeSheet(); });
+$('#overlay').addEventListener('click', e=>{ if(e.target.id==='overlay') closeSheet(); });
+
+async function gotoDate(k){
+  S.date=k; await ensureMonth(S.app.active, monthOf(k)); renderToday(); paintRunChip();
+}
+window.addEventListener('beforeunload', flush);
+window.addEventListener('pagehide', flush);
+window.addEventListener('blur', flush);
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden) flush(); });
+setInterval(flush, 15000);
+
+boot().catch(err=>{
+  showFatal((err&&err.message)||String(err));
+  if(!S.cfg){ S.app={people:[{id:'p1',name:'Person 1'}],active:'p1',theme:'light'}; S.cfg={boards:seedBoards()}; }
+  try{ render(); }catch(e){ showFatal('render: '+e.message); }
+});
+</script>
+</body>
+</html>
